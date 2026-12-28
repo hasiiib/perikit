@@ -22,7 +22,8 @@ from perikit.devices import Charge, Device
 from perikit.storage import Preferences
 from perikit.transport import DeviceError
 from perikit.ui.about import Updater
-from perikit.ui.devices_page import DevicesPage, NameDialog
+from perikit.ui.devices_page import DevicesPage
+from perikit.ui.model_dialog import ModelDialog
 from perikit.ui.mouse_session import MouseSession
 from perikit.ui.options import PAGES, OptionsDialog
 from perikit.ui.session import READING, Session
@@ -350,8 +351,8 @@ class WholeApp(Case):
         self.assertEqual(self.home._models, {})
 
     def test_naming_a_device(self):
-        with mock.patch.object(NameDialog, "exec", lambda dialog: dialog.field.setText("AJAZZ AK680 V2") or 1):
-            self.home._name(self.home.found[0], "Gaming Keyboard")
+        with mock.patch.object(ModelDialog, "exec", lambda dialog: dialog.field.setText("AJAZZ AK680 V2") or 1):
+            self.home.choose_model(self.home.found[0])
         self.assertEqual(self.home._describe(self.home.found[0])["name"], "AJAZZ AK680 V2")
 
     def test_a_card_whose_device_is_gone(self):

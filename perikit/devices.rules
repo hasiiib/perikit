@@ -6,6 +6,8 @@ SUBSYSTEM=="hidraw", ENV{ID_BUS}=="usb", ENV{ID_USB_VENDOR_ID}=="a8a4|a8a5|a8a7|
 # AJAZZ AK820 Pro and AK820.
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="8009|800a|fdfd", TAG+="uaccess"
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="320f", ATTRS{idProduct}=="505b", TAG+="uaccess"
+# Receivers that can be asked for the battery: CompX (VGN, VXE, ATK, Attack Shark, Dareu, Pulsar...) and those of A4Tech, Fantech, Ugreen...
+SUBSYSTEM=="hidraw", ENV{ID_BUS}=="usb", ENV{ID_USB_VENDOR_ID}=="3554|373b|3710|260d|379a|3738|1ea7|32c2|276d|09da|2b89", ENV{ID_USB_INTERFACE_NUM}=="01|02", TAG+="uaccess"
 # Logitech and Razer.
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d|1532", TAG+="uaccess"
 # The colours and brightness of a laptop's keyboard light. These are not devices a program opens, but files of the kernel.

@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
 from pathlib import Path
 
 from .. import actions, changes, macros as macro_codec, packets as p
+from ..layout import by_usage
 from ..storage import BACKUPS, backup_path, export_state, import_state
 from .board import Board, Cap
 from .device_page import ComputerPanel
@@ -645,7 +646,7 @@ class LightingPage(Page):
             self.direction.addItems(options)
             self.direction.setCurrentIndex(min(light.option, len(options) - 1))
         self.brightness.set_value(light.brightness)
-        self.brightness.setEnabled(light.mode != 0)
+        self.brightness.setVisible(light.mode != 0)
         self.speed.set_value(light.speed)
         self.speed.setVisible(light.mode not in (0, 1, p.PICTURE_MODE))
         self.rainbow.setChecked(light.rainbow)
@@ -764,6 +765,11 @@ class SettingsPage(Page):
             self.debounce, self.sleep, self.edge_row, None, self.info)
         self.copy_to = QComboBox()
         self.copy_button = button("Copy…", self._copy)
+        self.copy_row = QWidget()
+        inner = QVBoxLayout(self.copy_row)
+        inner.setContentsMargins(0, 0, 0, 0)
+        inner.addWidget(label("Copy profile", "heading"))
+        inner.addLayout(row(label("Copy the active profile's keys and switches to"), self.copy_to, self.copy_button, None))
         self.factory_help = label("", "muted", True)
         self.factory_button = button("", self._factory)
         self.files = panel(
@@ -773,9 +779,7 @@ class SettingsPage(Page):
             row(button("Export…", self._export), button("Import…", self._import), None),
             label("A copy of your original settings was saved the first time this app connected. "
                   f"You can import it from {str(BACKUPS).replace(str(Path.home()), '~')}.", "muted", True),
-            label("Copy profile", "heading"),
-            row(label("Copy the active profile's keys and switches to"), self.copy_to,
-                self.copy_button, None),
+            self.copy_row,
             label("Factory settings", "heading"),
             self.factory_help, row(self.factory_button, None), None)
         self.computer = ComputerPanel(session.message.emit)
@@ -806,6 +810,7 @@ class SettingsPage(Page):
         for widget in (self.guard, self.stability):
             widget.setVisible(s.model.switches)
         self.rate_box.setVisible(s.rate is not None)
+        self.rate.limit([hz for hz in p.RATES.values() if hz <= 1000 or s.model.fast or hz <= (s.rate or 0)])
         self.debounce.setVisible(s.debounce is not None)
         self.debounce.set_value(s.debounce or 1)
         self.sleep.setVisible(s.sleep is not None)
@@ -829,7 +834,7 @@ class SettingsPage(Page):
             for i in range(s.model.profiles):
                 if i != s.profile:
                     self.copy_to.addItem(f"Profile {i + 1}", i)
-        self.copy_button.setEnabled(s.model.profiles > 1)
+        self.copy_row.setVisible(s.model.profiles > 1)
         self.info.setText(f"{s.model.name} · board {s.model.id} · firmware {s.firmware}"
                           + ("" if s.model.tested else "\nThis model shares the protocol but has not been tested."))
 
@@ -922,6 +927,9 @@ class TestPage(Page):
         self.body.addWidget(self.tester)
 
     def showEvent(self, event) -> None:
+        if self.session.state:               # what each key sends now, on the drawing of this model
+            now = dict(enumerate(self.session.state.layers[0]))
+            self.tester.set_places(by_usage(self.board.places, now))
         self.tester.start()
         super().showEvent(event)
 

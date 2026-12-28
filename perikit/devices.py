@@ -9,7 +9,7 @@ from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
 
-from . import shell, transport
+from . import known, shell, transport
 
 INPUTS = Path("/sys/class/input")
 POWER = Path("/sys/class/power_supply")
@@ -29,54 +29,89 @@ class Device:
     bus: int = 0x03                # Linux bus number: 3 USB, 5 Bluetooth, 0x11 PS/2
     vendor: int = 0
     product: int = 0
+    sure: bool = True              # whether its kind is certain
+    asks: bool = False             # nobody has said yet what it is
+    tag: str = ""                  # tells it from another device with the same number
 
     @property
     def key(self) -> str:
         """The same on every USB port, so names and choices follow the device."""
+        return self._number(self.address) + self.tag
+
+    def _number(self, address: str) -> str:
         if self.bus != 3 or not self.vendor:
-            return self.address
-        part = self.address.partition(":")[2]      # one of several devices behind a receiver
+            return address
+        part = address.partition(":")[2]           # one of several devices behind a receiver
         return f"{self.vendor:04x}:{self.product:04x}" + (f":{part}" if part else "")
 
+    @property
+    def place(self) -> str:
+        """What the kind is remembered by. Equal receivers have no serial number, so the USB port tells them apart."""
+        address = self.address.removesuffix(":mouse")
+        number = self._number(address)
+        return number if self.sure or number == address else f"{number}@{address}"
 
-MICE = frozenset({0xA8A4, 0xA8A5, 0xA8A7, 0xA8A9})           # vendor numbers used for AJAZZ mice only
-_RECEIVER = re.compile(r"receiver|dongle|2\.4 ?g|wireless device|transceiver|\bnano\b", re.I)
+    @property
+    def unclear(self) -> bool:
+        """Neither its name nor its number speaks for a mouse or for a keyboard."""
+        row, name = known.entry(self.vendor, self.product), self.name.lower()
+        return (self.vendor not in MICE and ("mouse" in name) == ("keyboard" in name)
+                and not (row and row.kind in ("mouse", "keyboard")))
+
+    @property
+    def receiver(self) -> bool:
+        row = known.entry(self.vendor, self.product)
+        return bool(_RECEIVER.search(self.name) or row and row.receiver)
+
+
+MICE = frozenset({0xA8A4, 0xA8A5, 0xA8A7, 0xA8A9})           # vendor numbers of the chip in AJAZZ mice
+_RECEIVER = re.compile(r"receiver|dongle|2\.4 ?g|wireless[ _-]device|transceiver|\bnano\b|\brf\b", re.I)
 BOTH = "both"
 
 
-def main_kind(parts: list[tuple[int, str]], name: str, vendor: int = 0, keyboard: bool = False) -> str:
-    """What a USB device is, from its (interface, kind) pairs.
+def main_kind(parts: list[tuple[int, str]], name: str, vendor: int = 0, product: int = 0, keyboard: bool = False) -> tuple[str, bool]:
+    """(what a device is, whether that is certain), from its (interface, kind) pairs.
 
-    Gaming mice bring a keyboard for their extra buttons, and keyboards a mouse for
-    their mouse keys, so the first interface decides only when nothing else does.
-    `keyboard` means that it has the settings interface of a known kind of keyboard.
+    Gaming mice bring a keyboard for their extra buttons, keyboards a mouse for their mouse keys, and a
+    receiver mostly brings both, whatever it was sold with. What is not certain is found out from what
+    the device sends (see which.py). `keyboard` means that it has the settings interface of a known keyboard.
     """
     kinds = {kind for _, kind in parts}
-    if len(kinds) == 1:
-        return kinds.pop()
-    if "mouse" in kinds:
-        text = name.lower()
-        if vendor in MICE or "mouse" in text and "keyboard" not in text:
-            return "mouse"
-        # Receivers call themselves a keyboard first, so that it works before the system starts. Those of
-        # mice still have a mouse of its own; a keyboard's mouse keys share the interface of its media keys.
-        first = {kind: min(i for i, k in parts if k == kind) for kind in kinds}
-        if "keyboard" not in text and not keyboard and _RECEIVER.search(name) and first["mouse"] != first.get("keyboard"):
-            return "mouse"
-    return min(parts)[1]
+    if len(kinds) == 1 or "touchpad" in kinds:
+        return min(parts)[1], True
+    if keyboard:
+        return "keyboard", True
+    receiver, text = bool(_RECEIVER.search(name)), name.lower()
+    row = known.entry(vendor, product)
+    if row and row.kind and (row.name or not (receiver or row.receiver)):
+        return row.kind, True
+    if vendor in MICE:
+        return "mouse", vendor in (0xA8A4, 0xA8A7)
+    if "mouse" in text and "keyboard" in text:
+        return BOTH, False
+    if "mouse" in text or "keyboard" in text:
+        return "mouse" if "mouse" in text else "keyboard", not receiver
+    if row and row.kind:
+        return row.kind, False
+    first = {kind: min(i for i, k in parts if k == kind) for kind in kinds}
+    # Nothing tells: a mouse has an interface for itself, the mouse keys of a keyboard share the one of its media keys.
+    return "mouse" if receiver and first["mouse"] != first.get("keyboard") else min(parts)[1], False
 
 
 def as_told(found: list[Device], kinds: dict[str, str]) -> list[Device]:
-    """The devices with the kinds the user chose for them. A receiver can be a keyboard and a mouse at once."""
+    """The devices with their final kinds. `kinds`: place -> what the user chose, or what the device showed by itself."""
     out = []
     for device in found:
-        kind = kinds.get(device.key)
-        if device.link == "Built in" or kind not in ("keyboard", "mouse", BOTH):
-            out.append(device)
-        elif kind != BOTH:
-            out.append(replace(device, kind=kind))
-        else:
+        told = kinds.get(device.place) if device.link != "Built in" else None
+        if told == BOTH or not told and device.kind == BOTH and device.sure:
             out += [replace(device, kind="keyboard"), replace(device, kind="mouse", address=f"{device.address}:mouse")]
+        elif told:
+            # The keyboard and the mouse with the same receiver keep their names and models apart.
+            tag = f"/{told}" if not device.sure and told != device.kind else ""
+            out.append(replace(device, kind=told, tag=tag))
+        else:
+            kind = "mouse" if device.kind == BOTH else device.kind
+            out.append(replace(device, kind=kind, asks=not device.sure and device.unclear))
     return out
 
 
@@ -165,7 +200,7 @@ def _usb_name(real: str, address: str, fallback: str) -> str:
 
 def scan() -> list[Device]:
     found = _linux() if transport.LINUX else _windows() if sys.platform == "win32" else _mac()
-    kinds = ("keyboard", "mouse", "touchpad")
+    kinds = ("keyboard", BOTH, "mouse", "touchpad")
     return sorted(found, key=lambda d: (d.link == "Built in", kinds.index(d.kind), d.address))
 
 
@@ -183,14 +218,13 @@ def _hid(built_in=lambda name: False) -> list[Device]:
                      if node.has(page, usage)), None)
         if kind:
             groups.setdefault(node.address, []).append((max(0, node.interface), kind == "mouse", kind, node))
-    out, known = [], _keyboards()
+    out, boards = [], _keyboards()
     for address, group in groups.items():
         node = min(group, key=lambda g: g[:2])[3]
-        kind = main_kind([(g[0], g[2]) for g in group], node.name, node.vendor, address in known) if node.bus != 5 else \
-            min(group, key=lambda g: g[:2])[2]
+        kind, sure = main_kind([(g[0], g[2]) for g in group], node.name, node.vendor, node.product, address in boards)
         link = "Built in" if built_in(node.name) else "Bluetooth" if node.bus == 5 else "USB"
         out.append(Device(address, kind, _pretty(node.name or kind.title(), kind, link), link,
-                          bus=node.bus, vendor=node.vendor, product=node.product))
+                          bus=node.bus, vendor=node.vendor, product=node.product, sure=sure or link == "Built in"))
     return out
 
 
@@ -212,7 +246,7 @@ def _mac() -> list[Device]:
             charges[name[1]] = int(percent[1])
     for d in _hid(lambda name: "Internal" in name):
         charge = None if d.link == "Built in" else charges.get(d.name)
-        out.append(Device(d.address, d.kind, d.name, d.link, charge, False, d.bus, d.vendor, d.product))
+        out.append(replace(d, battery=charge))
     return out
 
 
@@ -244,21 +278,22 @@ def _linux() -> list[Device]:
     if wireless:
         batteries += _upower(int(time.monotonic() / 30), wireless)
     laptop = next((b for b in batteries if b.system), None)
-    out, known = [], _keyboards()
+    out, boards = [], _keyboards()
     for place, group in groups.items():
         _, kind, name, link, real, bus, vendor, product = min(group)
+        sure = True
         if link == "USB":
-            kind = main_kind([(g[0], g[1]) for g in group], name, vendor, place in known)
+            kind, sure = main_kind([(g[0], g[1]) for g in group], name, vendor, product, place in boards)
         if link == "Built in" and not laptop:
             link = "PS/2"          # a desktop computer
         if link == "Bluetooth":
-            known = _bluetooth(place)
-            name, kind = known[0] or name, known[1] or kind
+            told = _bluetooth(place)
+            name, kind = told[0] or name, told[1] or kind
         hid = re.search(r"^(.*/[0-9A-F]{4}:[0-9A-F]{4}:[0-9A-F]{4}\.[0-9A-F]{4})/", real)
         own = next((b for b in batteries if not b.system and (
             b.place == place.lower() or hid and b.place.startswith(hid[1] + "/")
             or link == "USB" and f"/{place.split(':')[0]}/" in b.place)), None)
         out.append(Device(place, kind, _pretty(name, kind, link), link,
                           own.percent if own else None, bool(own and own.charging),
-                          bus, vendor, product))
+                          bus, vendor, product, sure))
     return out

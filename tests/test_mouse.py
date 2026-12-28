@@ -170,23 +170,45 @@ class Finding(unittest.TestCase):
         self.event(second, 3, 3, name + " System Control", "ID_INPUT_KEYBOARD")
         with mock.patch.object(devices.shell, "output", lambda *_c, **_o: None):
             device, = devices.scan()
-        self.assertEqual(device.kind, "mouse")
+        self.assertEqual((device.kind, device.sure), ("mouse", False))         # the same receiver comes with keyboards
         device = replace(device, vendor=0x09DA, product=0x0025)        # the kernel's own files have the numbers
         self.assertEqual(naming.best(device), ("A4Tech mouse", False))
-        told = devices.as_told([device], {device.key: devices.BOTH})
+        asked, = devices.as_told([device], {})
+        self.assertTrue(asked.asks and asked.receiver)
+        self.assertEqual(device.place, "09da:0025@1-3")
+        told = devices.as_told([device], {device.place: devices.BOTH})
         self.assertEqual([d.kind for d in told], ["keyboard", "mouse"])
         self.assertEqual(len({d.key for d in told} | {d.address for d in told}), 4)
-        self.assertEqual(devices.as_told([device], {device.key: "keyboard"})[0].kind, "keyboard")
+        self.assertEqual({d.place for d in told}, {device.place})
+
+        second = replace(device, address="1-4.2")              # the same receiver again, with a keyboard
+        mouse, keyboard = devices.as_told([device, second], {device.place: "mouse", second.place: "keyboard"})
+        self.assertEqual((mouse.kind, keyboard.kind, mouse.asks, keyboard.asks), ("mouse", "keyboard", False, False))
+        self.assertNotEqual(mouse.key, keyboard.key)           # names and models are not shared
+        mouse, new = devices.as_told([device, second], {device.place: "mouse"})
+        self.assertEqual((mouse.asks, new.asks), (False, True))
+        for name, asks in (("2.4G Mouse", False), ("RK 2.4G Keyboard", False), ("2.4G Keyboard Mouse", True)):
+            self.assertEqual(devices.as_told([replace(device, vendor=1, name=name)], {})[0].asks, asks, name)
+        sure = replace(device, sure=True)
+        self.assertEqual((sure.place, devices.as_told([sure], {})[0].asks), ("09da:0025", False))
+        self.assertEqual(devices.as_told([sure], {sure.place: "keyboard"})[0].kind, "keyboard")
 
     def test_what_a_device_is(self):
-        both = [(0, "keyboard"), (1, "mouse")]
-        for parts, name, vendor, known, kind in (
-                (both, "Gaming Keyboard", 0x3151, True, "keyboard"), (both, "2.4G Wireless Receiver", 0x3151, True, "keyboard"),
-                (both, "AJAZZ", 0xA8A5, False, "mouse"), (both, "Gaming Mouse", 1, False, "mouse"),
-                (both, "USB Receiver", 1, False, "mouse"), (both, "Something", 1, False, "keyboard"),
-                ([(0, "keyboard"), (0, "mouse")], "USB Receiver", 1, False, "keyboard"),
-                ([(1, "keyboard")], "Optical Mouse", 1, False, "keyboard")):
-            self.assertEqual(devices.main_kind(parts, name, vendor, known), kind, name)
+        both, one = [(0, "keyboard"), (1, "mouse")], [(0, "keyboard"), (0, "mouse")]
+        for parts, name, numbers, board, kind, sure in (
+                (both, "Gaming Keyboard", (0x3151, 1), True, "keyboard", True),
+                (both, "2.4G Wireless Receiver", (0x3151, 1), True, "keyboard", True),
+                (both, "AJAZZ", (0xA8A5, 1), False, "mouse", False), (both, "AJAZZ", (0xA8A4, 1), False, "mouse", True),
+                (both, "Gaming Mouse", (1, 1), False, "mouse", True), (both, "Gaming Keyboard", (1, 1), False, "keyboard", True),
+                (both, "2.4G Keyboard Mouse", (1, 1), False, "both", False),
+                (both, "2.4G Mouse", (1, 1), False, "mouse", False), (both, "RK 2.4G Keyboard", (1, 1), False, "keyboard", False),
+                (both, "USB Receiver", (1, 1), False, "mouse", False), (one, "USB Receiver", (1, 1), False, "keyboard", False),
+                (both, "Something", (1, 1), False, "keyboard", False),
+                (both, "USB Receiver", (0x1532, 0x007B), False, "mouse", True),              # Razer Viper Ultimate
+                (both, "Wireless Device", (0x09DA, 0x0025), False, "mouse", False),          # A4Tech uses it for both
+                (both, "2.4G Dongle", (0x320F, 0x5088), False, "keyboard", False),
+                ([(1, "keyboard")], "Optical Mouse", (1, 1), False, "keyboard", True)):
+            self.assertEqual(devices.main_kind(parts, name, *numbers, board), (kind, sure), name)
 
     def test_names_that_tell_nothing(self):
         def best(name, link="USB", vendor=0x3151, kind="keyboard"):
@@ -198,7 +220,7 @@ class Finding(unittest.TestCase):
             self.assertEqual(best("AJAZZ BT-2", "Bluetooth", 0, "mouse"), ("AJAZZ mouse", False))
             (self.root / f"first-connect-mouse-{m.TESTED}-20261228-133528.json").touch()
             self.assertEqual(best("AJAZZ BT-2", "Bluetooth", 0, "mouse"), ("AJAZZ AJ039 V2", True))
-        self.assertTrue({"AJAZZ AK680 MAX HE", "AJAZZ AJ039 V2"} <= set(naming.suggestions()))
+        self.assertIn("AJAZZ AJ039 V2", naming.mice())
 
 
 if __name__ == "__main__":

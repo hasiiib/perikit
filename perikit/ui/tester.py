@@ -6,6 +6,7 @@ import time
 from PySide6.QtCore import QEvent, Qt
 from PySide6.QtWidgets import QApplication, QGridLayout, QHBoxLayout, QVBoxLayout, QWidget
 
+from .. import actions
 from ..keycodes import usage_of
 from ..system import keyboard_places
 from .board import Board, Cap
@@ -16,7 +17,7 @@ WORKING, HELD = (46, 92, 66), (255, 133, 82)
 
 
 class Tester(QWidget):
-    def __init__(self, kind: str):
+    def __init__(self, kind: str, places=None):
         super().__init__()
         self.kind = kind
         self.counts: dict = {}
@@ -33,7 +34,7 @@ class Tester(QWidget):
         layout.addLayout(top)
         if kind == "keyboard":
             self.board = Board()
-            self.board.set_places(keyboard_places())
+            self.board.set_places(places or keyboard_places())
             self.board.selecting = False
             self.board.setFocusPolicy(Qt.FocusPolicy.NoFocus)
             layout.addWidget(self.board, 1)
@@ -49,6 +50,10 @@ class Tester(QWidget):
             layout.addLayout(box)
             layout.addStretch(1)
         layout.addWidget(self.warning)
+        self.refresh()
+
+    def set_places(self, places) -> None:
+        self.board.set_places(places)
         self.refresh()
 
     # ----- listening -----
@@ -118,8 +123,10 @@ class Tester(QWidget):
                                              colour=HELD if k.slot in self.held else WORKING if n else None)
                                  for k in self.board.keys})
             found = sum(k.slot in self.counts for k in self.board.keys)
-            self.text.setText(f"{found} keys answered. Press every key; it turns green when it works.")
             names = {k.slot: k.label for k in self.board.keys}
+            others = [actions.USAGES.get(usage, str(usage)) for usage in self.counts if usage not in names]
+            self.text.setText(f"{found} of {sum(k.slot > 0 for k in self.board.keys)} keys answered. " + (
+                f"Not in the drawing, but working: {', '.join(others[:6])}" if others else "Press every key; it turns green when it works."))
         else:
             for name, field in self.values.items():
                 field.setText(str(self.counts.get(name, 0)))

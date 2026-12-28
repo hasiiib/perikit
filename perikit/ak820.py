@@ -12,6 +12,7 @@ from datetime import datetime
 from . import actions
 from .driver import LIGHTING, Control, Driver, Keymap
 from .layout import GAP, UNIT, Place
+from .shapes import SEVENTY_FIVE
 from .storage import device_file, read_json, write_json
 from .transport import DeviceError, Node, nodes, open_device
 
@@ -20,14 +21,6 @@ PAUSE = 0.035
 TABLE, MAX_MACROS, MACRO_AREA = 576, 8, 3584
 CUSTOM = -1                                    # per-key colours, on both models
 
-_ROWS = (
-    (0.0, "41 0 58 1.25 59 2.25 60 3.25 61 4.25 62 5.5 63 6.5 64 7.5 65 8.5 66 9.75 67 10.75 68 11.75 69 12.75 76 15"),
-    (1.25, "53 0 30 1 31 2 32 3 33 4 34 5 35 6 36 7 37 8 38 9 39 10 45 11 46 12 42 13:2 74 15"),
-    (2.25, "43 0:1.5 20 1.5 26 2.5 8 3.5 21 4.5 23 5.5 28 6.5 24 7.5 12 8.5 18 9.5 19 10.5 47 11.5 48 12.5 49 13.5:1.5 75 15"),
-    (3.25, "57 0:1.75 4 1.75 22 2.75 7 3.75 9 4.75 10 5.75 11 6.75 13 7.75 14 8.75 15 9.75 51 10.75 52 11.75 40 12.75:2.25 78 15"),
-    (4.25, "225 0:2.25 29 2.25 27 3.25 6 4.25 25 5.25 5 6.25 17 7.25 16 8.25 54 9.25 55 10.25 56 11.25 229 12.25:1.75 82 14 77 15"),
-    (5.25, "224 0:1.25 227 1.25:1.25 226 2.5:1.25 44 3.75:6.25 230 10 0 11 228 12 80 13 81 14 79 15"),
-)
 # HID usage -> position number; 0 is the Fn key.
 SLOTS = {41: 1, **{58 + i: 2 + i for i in range(12)}, 76: 119, 53: 19, **{30 + i: 20 + i for i in range(10)},
          45: 30, 46: 31, 42: 103, 74: 117, 43: 37, 20: 38, 26: 39, 8: 40, 21: 41, 23: 42, 28: 43, 24: 44, 12: 45,
@@ -147,7 +140,8 @@ class _Base(Driver):
 
     def _drawing(self, plain: bool) -> None:
         self.usages, self.places = {}, []
-        for y, text in _ROWS:
+        for row, text in SEVENTY_FIVE:
+            y = row + .25 if row else 0
             words = text.split()
             for usage, where in zip(map(int, words[::2]), words[1::2]):
                 x, _, w = where.partition(":")

@@ -6,7 +6,7 @@ from dataclasses import dataclass, field, replace
 
 from . import packets as p
 from .defaults import Factory
-from .models import Model, lookup
+from .models import UNKNOWN, Model, lookup
 from .transport import CONTROL, DeviceError, Link, RelayLink, find, open_device
 
 SETTLE = 0.10       # the board saves to flash after a commit
@@ -36,8 +36,9 @@ class State:
     battery: int | None = None     # known when connected through the receiver
 
 
-def connect(link: Link) -> "Keyboard":
+def connect(link: Link, path: str = "") -> "Keyboard":
     """Ask the board who it is and pick the command set it speaks."""
+    UNKNOWN.pop(path, None)
     reply = link.ask(p.packet(p.GET_ID))
     if reply[0] != p.GET_ID and link.__class__ is Link:
         relay = RelayLink(link.device, link._sleep)
@@ -48,6 +49,7 @@ def connect(link: Link) -> "Keyboard":
     board = int.from_bytes(reply[1:5], "little")
     model = lookup(board)
     if model is None:
+        UNKNOWN[path] = board
         raise DeviceError(f"This keyboard is not in the model list yet (board {board}).")
     return (Classic if model.classic else Keyboard)(link, model, reply[8] << 8 | reply[7])
 
@@ -80,7 +82,7 @@ class Keyboard:
             raise DeviceError("No supported keyboard found. Connect it with the USB cable.")
         link = Link(open_device(path))
         try:
-            return connect(link)
+            return connect(link, path)
         except Exception:
             link.close()
             raise

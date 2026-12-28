@@ -81,6 +81,13 @@ fields. The numbers come from the device tables in [sharkfin](https://github.com
 - Travel is stored in 1/200 mm from firmware 5.00, 1/100 mm from 3.00 and 1/10 mm before that.
 - On “swapped” boards the light flag is 7 for rainbow and 8 for the fixed colour.
 
+### Drawings
+
+`perikit/shapes.json.xz` holds the drawings of 1270 boards, made with `packaging/shape_table.py` from sharkfin. Many do not
+name the matrix slot of a key, so the app finds it in the key table of the board: by what the key does, or, if that was
+changed, by the slots of its neighbours. A board without a drawing gets the one with nearly the same keys. Boards report
+the two extra keys of the tall-Enter version even when they do not have them, so the user chooses that version.
+
 ## Light from the computer
 
 - Light mode 21 waits for `0E r g b`, with the checksum in byte 7. The keyboard shows the colour at once.
@@ -132,3 +139,30 @@ The wheel up and down entries follow the last button of the AJ039 V2; a write ca
 Button types: `20` mouse (bit mask, 0 = disabled), `10` keyboard (modifier bits, usage), `30` media
 (usage, low byte first), `21` special (`55` next DPI level, `38 01`/`38 FF` wheel), `F0` DPI up `01 01`
 and down `01 02`, `70` macro.
+
+## Which device is it?
+
+`perikit/devices.json.xz` lists USB numbers with their kind and name. `packaging/device_table.py` makes it and names its
+sources. A number that several models share has a list of names instead, and the user chooses.
+
+Some receivers have the same number and name whether a mouse or a keyboard is behind them, for example A4Tech `09da:0025`.
+They are told apart by what they send. Linux counts the USB transfers of each device in `/sys/bus/usb/devices/*/urbnum`:
+
+- A mouse that moves sends 25 or more reports in 0.3 seconds. Twice is enough.
+- A keyboard sends a report for each press and release. Six that arrive together with key events of the window are enough,
+  if no known keyboard sent anything at that moment.
+- At rest, receivers send one report now and then. It counts for neither.
+
+Windows names the sender of each key and movement (raw input), so there the kind of the reports is enough.
+
+Until then, or if it is wrong, the user chooses on the card. These receivers have no serial number, so the choice is kept by
+number and USB port. What the user chose is not overruled as long as the receiver stays connected.
+
+## Receivers that tell only a battery level
+
+Both questions change nothing. They come from [BatteryHub](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor).
+
+| Family | Interface | Question | Answer |
+| --- | --- | --- | --- |
+| CompX | usage page `ff02`, usage `02` | 17 bytes: `08 03` (connected?), `08 04` (level). The last byte is `55` minus the sum of the others | `08 03`: byte 6 is not 0 if connected. `08 04`: byte 6 percent, byte 7 charging |
+| Small office receivers | usage page `ffb5`, usage `01` | 8 bytes: `b5 05` | `b5 05 94 04`: byte 6 percent. `b5 67`: byte 7 percent |

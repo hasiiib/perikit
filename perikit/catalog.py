@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from . import ak820, logitech, razer, via
+from . import ak820, charge, logitech, razer, via
 from .devices import Device
 from .driver import Driver
 
@@ -16,6 +16,7 @@ class Opener:
     make: Callable[[], Driver]
     battery: bool = False          # worth asking for its charge now and then
     name: str = ""                 # the model, when the USB ids tell it
+    settings: bool = True          # False: it can be asked for its battery only
 
     def __call__(self) -> Driver:
         return self.make()
@@ -24,6 +25,7 @@ class Opener:
 def openers(found: list[Device]) -> dict[str, Opener]:
     """Address -> a function that opens the device's own settings."""
     boards, unifying, razers, keys = ak820.find(), logitech.find(), razer.find(), via.find()
+    charges = charge.find()
     out: dict[str, Opener] = {}
     for device in found:
         address = device.address
@@ -40,4 +42,6 @@ def openers(found: list[Device]) -> dict[str, Opener]:
             out[address] = Opener(lambda node=razers[address]: razer.Razer(node), True)
         elif address in keys and via.listed(keys[address]):
             out[address] = Opener(lambda node=keys[address]: via.Via(node), name=via.listed(keys[address]))
+        elif address in charges:
+            out[address] = Opener(lambda node=charges[address]: charge.Charge(node), True, settings=False)
     return out

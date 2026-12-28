@@ -35,6 +35,7 @@ class Board(QWidget):
 
     def __init__(self):
         super().__init__()
+        self.places: list[Place] = []
         self.keys: list[Key] = []
         self.by_slot: dict[int, Key] = {}
         self._bounds = QRectF(0, 0, 1, 1)
@@ -56,11 +57,12 @@ class Board(QWidget):
     def sizeHint(self):
         return QSize(1000, 300)
 
-    def set_model(self, board: int, keys: list[bytes]) -> None:
+    def set_model(self, board: int, keys: list[bytes], iso: bool = False) -> None:
         """Draw another keyboard. `keys` is its table of factory assignments."""
-        self.set_places(places(board, keys))
+        self.set_places(places(board, keys, iso))
 
     def set_places(self, drawn: list[Place]) -> None:
+        self.places = drawn
         self.keys = [Key(k.slot, k.label, QRectF(k.x, k.y, k.w, k.h)) for k in drawn]
         self.by_slot = {k.slot: k for k in self.keys}
         self._bounds = QRectF()

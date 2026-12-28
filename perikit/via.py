@@ -18,6 +18,7 @@ from pathlib import Path
 from . import actions, kle
 from .driver import LIGHTING, SETTINGS, Control, Driver, Keymap
 from .layout import GAP, UNIT, Place
+from .shapes import Key, size_of
 from .storage import remember
 from .transport import DeviceError, Node, nodes, open_device
 
@@ -187,9 +188,26 @@ def find() -> dict[str, Node]:
     return {n.address: n for n in nodes() if n.has(PAGE, USAGE)}
 
 
+# USB numbers that are not listed -> the listed ones of the model the user says it is.
+CHOSEN: dict[str, str] = {}
+
+
+def _rows(node: Node) -> list | None:
+    ident, boards = f"{node.vendor:04x}:{node.product:04x}", _table()["boards"]
+    return boards.get(ident) or boards.get(CHOSEN.get(ident))
+
+
+@lru_cache(maxsize=1)
+def models() -> list[tuple[str, str, str]]:
+    """(name, size, USB numbers) of every listed keyboard."""
+    sizes = [size_of([Key(b"\0\0\0\0", x * UNIT, y * UNIT, w * UNIT - GAP, h * UNIT - GAP) for _r, _c, x, y, w, h in keys])
+             for keys in _table()["layouts"]]
+    return [(rows[0][1].strip(), sizes[rows[0][4]], ident) for ident, rows in _table()["boards"].items()]
+
+
 def listed(node: Node) -> str:
     """The product name when this app can draw the keyboard, or nothing."""
-    rows = _table()["boards"].get(f"{node.vendor:04x}:{node.product:04x}")
+    rows = _rows(node)
     return rows[0][1] if rows else node.name if "vial:f64c2b3c" in node.serial else ""
 
 
@@ -259,7 +277,7 @@ class Via(Driver):
         self._load_controls()
 
     def _definition(self) -> list[str]:
-        rows = _table()["boards"].get(f"{self.node.vendor:04x}:{self.node.product:04x}")
+        rows = _rows(self.node)
         if not rows:
             raise DeviceError(f"{self.node.name or 'This keyboard'} speaks VIA, but its layout is not in the list yet.")
         wanted = 3 if self.protocol >= 11 else 2

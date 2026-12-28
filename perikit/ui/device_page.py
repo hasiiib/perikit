@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
 
 from .. import actions, system
 from ..driver import LIGHTING, SETTINGS, Control, Driver
+from ..layout import by_usage
 from .board import Board, Cap
 from .device_session import DeviceSession
 from .live_light import LAPTOP, LiveLights, LivePanel
@@ -187,17 +188,21 @@ class KeyEditor(QWidget):
         else:
             self.layer.set_value(0)
             self.layer.changed.connect(lambda _v: page.refresh())
-        self.layer.setVisible(len(driver.layers) > 1)
         self.title, self.now = label("", "heading", True), label("", "muted", True)
         self.reset = button("Reset", lambda: self.assign(self.keymap.own[self.slot]))
         self.reset_all = button("Reset all", self._reset_all)
         self.save = button("Save changes", self._save, "primary")
         self.drop = button("Discard", self._discard)
+        left = panel(self.layer, self.title, self.now, None, label(driver.note, "muted", True) if driver.note else None,
+                     row(self.reset, self.reset_all, None, *([button(
+                         "Layout…", lambda: page.layout_wanted.emit(page.session.device), "action",
+                         "Choose the model or the size, if the drawing does not look like this keyboard")]
+                         if getattr(driver, "drawn_by", None) is not None and driver.kind == "keyboard" else [])),
+                     row(self.save, self.drop))
+        left.setFixedWidth(270)
+        self.layer.setVisible(len(driver.layers) > 1)      # only now: without a parent it would open a window
         for widget in (self.save, self.drop):
             widget.setVisible(driver.save_together)
-        left = panel(self.layer, self.title, self.now, None, label(driver.note, "muted", True) if driver.note else None,
-                     row(self.reset, self.reset_all), row(self.save, self.drop))
-        left.setFixedWidth(270)
         self.picker = ActionPicker(driver.actions)
         self.picker.picked.connect(self.assign)
         right = [self.picker]
@@ -348,6 +353,7 @@ class LampTab(QWidget):
 
 class DevicePage(QWidget):
     back = Signal()
+    layout_wanted = Signal(object)             # the drawing does not look like this device
 
     def __init__(self, session: DeviceSession, title=lambda _address, name: name, lights: LiveLights | None = None):
         super().__init__()
@@ -453,7 +459,12 @@ class DevicePage(QWidget):
                 holder = LampTab(area, self._lights, driver)
             names[tab] = holder
         if driver.kind != "touchpad":
-            names[TEST] = Tester(driver.kind)
+            drawn = None
+            if driver.kind == "keyboard" and driver.layers:
+                fixed = {p.slot: actions.key(p.slot) for p in driver.places if p.slot > 0} if getattr(
+                    driver, "drawn_by", None) is not None else {}        # there a slot is the usage itself
+                drawn = by_usage(driver.places, {**fixed, **driver.layers[0].keys})
+            names[TEST] = Tester(driver.kind, drawn)
         if not names:
             names["About"] = panel(label(driver.note or "This device has no settings.", "muted", True), None)
         for widget in names.values():

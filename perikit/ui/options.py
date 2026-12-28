@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QCheckBox, QComboBox, QDialog, QGridLayout, QLineE
 
 from .. import desktop, updates
 from ..storage import Preferences
-from .devices_page import KINDS
+from .model_dialog import KINDS
 from .widget import look_of
 from .widgets import Choice, ColourRow, ValueSlider, button, label, panel, restyle, row
 
@@ -100,23 +100,23 @@ class OptionsDialog(QDialog):
     def _general(self) -> QWidget:
         start = QCheckBox("Start with the computer, in the tray")
         start.setChecked(desktop.starts_with_computer())
-        start.setEnabled(updates.packaged())
         start.toggled.connect(lambda _on: self._system(start, desktop.start_with_computer))
+        stay = self._check("Keep running in the tray when the window closes", "keep_running", True,
+                           "Needed to see the battery all the time")
+        closing = [box for box, works in ((start, updates.packaged()), (stay, QSystemTrayIcon.isSystemTrayAvailable())) if works]
         return self._page(
-            panel(label("Starting and closing", "heading"), start,
-                  self._check("Keep running in the tray when the window closes", "keep_running", True,
-                              "Needed to see the battery all the time")),
+            *([panel(label("Starting and closing", "heading"), *closing)] if closing else []),
             panel(label("Battery messages", "heading"),
                   self._slide("Tell me when a battery falls to", "low", 20, 0, 50, lambda v: f"{v}%" if v else "Never"),
                   self._check("Tell me when a device is fully charged", "tell_full", True)))
 
     def _tray(self) -> QWidget:
-        items = [label("Battery in the tray", "heading"), self._check("Show the battery of wireless devices", "tray", True),
-                 self._pick("Icons", "tray_icons", "each", ("One for each device", "each"), ("Only the lowest", "one")),
-                 self._pick("Show", "tray_look", "number", ("Percentage", "number"), ("Battery picture", "battery"))]
         if not QSystemTrayIcon.isSystemTrayAvailable():
-            items.append(label("This desktop has no tray. On GNOME, the extension “AppIndicator Support” adds one.", "muted", True))
-        out = [panel(*items)]
+            return self._page(panel(label("Battery in the tray", "heading"), label(
+                "This desktop has no tray. On GNOME, the extension “AppIndicator Support” adds one.", "muted", True)))
+        out = [panel(label("Battery in the tray", "heading"), self._check("Show the battery of wireless devices", "tray", True),
+                     self._pick("Icons", "tray_icons", "each", ("One for each device", "each"), ("Only the lowest", "one")),
+                     self._pick("Show", "tray_look", "number", ("Percentage", "number"), ("Battery picture", "battery")))]
         if desktop.on_gnome():
             hover = QCheckBox("Show the device name when the mouse is over an icon")
             hover.setChecked(desktop.hover_names())
@@ -206,9 +206,10 @@ class OptionsDialog(QDialog):
         grid.setColumnStretch(0, 1)
         for column, text in enumerate(("Name", "It is a", "Tray", "Widget")):
             grid.addWidget(label(text, "muted"), 0, column, Qt.AlignmentFlag.AlignLeft if column < 2 else Qt.AlignmentFlag.AlignCenter)
-        found = {d.key: d for d in self.home.found}
+        found = {d.key: d for d in self.home.found if not d.asks}
         charged = {c.key for c in self.home.charges()}
-        for line, (key, own) in enumerate(sorted(self.home.names().items(), key=lambda n: n[0] not in charged), 1):
+        names = [(key, own) for key, own in self.home.names().items() if key in found]
+        for line, (key, own) in enumerate(sorted(names, key=lambda n: n[0] not in charged), 1):
             name = QLineEdit(self.preferences.get("names", {}).get(key, ""))
             name.setPlaceholderText(own)
             name.setMaxLength(40)
