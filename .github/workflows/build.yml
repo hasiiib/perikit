@@ -12,6 +12,7 @@ permissions:
 jobs:
   test:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-22.04, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
@@ -34,6 +35,7 @@ jobs:
     needs: test
     if: github.event_name != 'pull_request'
     strategy:
+      fail-fast: false
       matrix:
         include:
           - {os: ubuntu-22.04, file: Perikit-Linux.run}
@@ -63,7 +65,17 @@ jobs:
         run: dist/Perikit-Linux.run --dir "$HOME/try" --no-access && "$HOME/try/perikit" --version
         env:
           QT_QPA_PLATFORM: offscreen
-      - uses: actions/upload-artifact@v4
+      - name: Try the app
+        if: runner.os == 'macOS'
+        run: build/out/Perikit.app/Contents/MacOS/Perikit --version
+      - name: Try the app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $app = Start-Process build/out/perikit/perikit.exe -ArgumentList "--version" -PassThru
+          if (-not $app.WaitForExit(60000)) { $app.Kill(); throw "The app did not end." }
+          if ($app.ExitCode -ne 0) { throw "The app ended with $($app.ExitCode)." }
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.file }}
           path: dist/${{ matrix.file }}
