@@ -189,7 +189,7 @@ class OtherModels(unittest.TestCase):
         self.assertEqual(board.macro(3)[:6], bytes([1, 0, 4, 0x9E, 4, 0x1E]))
 
     def test_every_listed_model_loads(self):
-        table = json.loads((Path(models.__file__).parent / "models.json").read_text())["boards"]
+        table = json.loads((Path(models.__file__).parent / "models.json").read_text(encoding="utf-8"))["boards"]
         self.assertGreater(len(table), 1000)
         for board in table:
             model = models.lookup(int(board))
