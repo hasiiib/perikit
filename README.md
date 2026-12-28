@@ -19,6 +19,7 @@ Many brands. Cable or wireless. Linux, Windows and macOS.
 
 - **Finds your devices by itself** and shows only what each one can do: keys, lighting, macros, switches, DPI, polling
   rate, sleep time and more.
+- **Draws your keyboard as it is**: 60 %, 65 %, 75 %, TKL, 96 %, full size or laptop, with the short or the tall Enter.
 - **Live light.** Your keyboard and the light of your laptop follow the screen, the music, the temperature or the time
   of day, or play one of 14 animated effects.
 - **Battery always in sight**, in the tray and in a desktop widget that you can make your own.
@@ -30,6 +31,7 @@ Many brands. Cable or wireless. Linux, Windows and macOS.
 | :---: | :---: |
 | <img src="docs/images/keyboard.png" alt="Changing keys"><br>Give any key a new job | <img src="docs/images/live.png" alt="Live light effects"><br>Light that follows the screen, the music and more |
 | <img src="docs/images/mouse.png" alt="Mouse settings"><br>DPI levels, buttons, sleep time | <img src="docs/images/lighting.png" alt="Lighting effects"><br>The effects of the keyboard, a colour for each key |
+| <img src="docs/images/laptop.png" alt="The keys of a laptop"><br>The keys of your laptop | <img src="docs/images/model.png" alt="Searching a model"><br>Search your model and see its layout |
 
 <div align="center">
 <img src="docs/images/battery.png" width="760" alt="Battery levels in the tray, and the widget in different layouts and colours"><br>
@@ -63,9 +65,13 @@ Get the file for your computer. The installer asks where to put the app: the sta
 | **AJAZZ mice**: AJ039 V2, AJ039 V3, AJ139 AI SE, AJ159 V2 SE, T1 | DPI levels, buttons, light, polling rate, wheel, sleep time |
 | **Logitech** mice and keyboards with HID++ 2.0, which is most models since about 2012 | DPI, polling rate, wheel, F-keys |
 | **Razer** mice and keyboards | DPI, polling rate, lighting, sleep time |
+| **Wireless mice of many brands**: VGN, VXE, ATK, Attack Shark, Dareu, Pulsar, Hator, Endorfy, and office mice of A4Tech, Fantech, Ugreen and others | Their battery level, if their receiver tells it, and everything in the next row |
 | **Every other keyboard, mouse and touchpad**, also those built into a laptop | Keys, key repeat, pointer speed, scrolling and touchpad, through your operating system |
 
-What you see depends on the model. The battery level appears for wireless devices that report it.
+**Names of models.** Perikit knows about 3000 USB numbers of keyboards, mice and receivers, and the names of 4700 keyboards
+and 1490 mice to choose from, also those sold under the brands of single countries.
+
+What you see depends on the model: a setting that your device does not have is not shown. The battery level appears for wireless devices that report it.
 
 **Cable or wireless?** A cable always works best. The 2.4 GHz receiver works for AJAZZ mice, the AK820 Pro, Logitech,
 Razer and ROYUAN keyboards that allow it. Over Bluetooth, Logitech devices keep their own settings; other devices get
@@ -117,10 +123,13 @@ over Bluetooth.
 
 ## Good to know
 
-- **No model name?** Perikit shows the model of every device it recognises. For another one, click **Name it…** next to
-  it and pick the model from the list, or type any name.
-- **Shown as the wrong thing?** Some receivers do not say whether a keyboard or a mouse is behind them. Click **Name
-  it…**, or open **⚙ → Devices**, and choose keyboard, mouse or both.
+- **No model name, or the wrong layout?** Perikit finds both by itself where the device tells its model. Otherwise click
+  **Choose model…** or **⋯** next to it, search more than 6000 models and check the picture. Not in the list? Type the
+  name and choose the size.
+- **A receiver that does not say what it is?** Some makers use the same receiver for keyboards and mice. Perikit then shows
+  it at the top and asks: **Keyboard**, **Mouse** or **Both**. With several receivers, each one has its own buttons.
+  The answer is kept for this USB port, and you can change it on the card at any time. If you only use the device while
+  Perikit is open, it mostly finds the answer itself (on Linux and Windows).
 - **Profiles and backups.** Perikit saves a copy of a ROYUAN keyboard's settings when it first sees it, and again before
   every import and reset. You can export a profile and load it later.
 - **Test page.** Press every key to find one that is dead or that fires twice. It is the **Test** tab
@@ -169,3 +178,10 @@ It builds on what these projects found out and shared:
 [QMK](https://github.com/qmk/qmk_firmware), [Vial](https://github.com/vial-kb), [Solaar](https://github.com/pwr-Solaar/Solaar),
 [OpenRazer](https://github.com/openrazer/openrazer), [G-Helper](https://github.com/seerge/g-helper),
 [monsgeek-akko-linux](https://github.com/echtzeit-solutions/monsgeek-akko-linux), ak820-rs and Keymotion.
+
+The list of devices comes from [OpenRGB](https://gitlab.com/CalcProgrammer1/OpenRGB), OpenRazer,
+[libratbag](https://github.com/libratbag/libratbag), [rivalcfg](https://github.com/flozz/rivalcfg),
+[sinowealth-kb-tool](https://github.com/carlossless/sinowealth-kb-tool),
+[BatteryHub](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor), [OpenKey](https://github.com/BakulBd/OpenKey),
+[MouseDock](https://github.com/late-autumn-gif/mousedock), [usb.ids](http://www.linux-usb.org/usb-ids.html), systemd and
+[linux-hardware.org](https://linux-hardware.org) (CC BY 4.0).

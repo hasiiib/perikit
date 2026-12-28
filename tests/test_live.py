@@ -462,6 +462,13 @@ class Keyboards(unittest.TestCase):
         self.lights.set(self.lights.board_key, effect="")
         wait(lambda: self.fake.led == self.own)
 
+    def test_off_before_it_began(self):
+        for effect in ("fire", "bars"):
+            self.lights.set(self.lights.board_key, effect=effect)
+            self.lights.set(self.lights.board_key, effect="")
+            wait(lambda: not self.session.busy)
+            wait(lambda: self.fake.led == self.own and not self.session._board.live)
+
     def test_a_keyboard_that_cannot(self):
         self.fake.ignore = {p.SET_LED}
         self.lights.set(self.lights.board_key, effect="fire")

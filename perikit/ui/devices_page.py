@@ -1,29 +1,33 @@
 """Start screen: every keyboard, mouse and touchpad, with battery and what can be set up."""
 from __future__ import annotations
 
+import re
 import time
+from dataclasses import replace
 
 from PySide6.QtCore import QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
-    QCompleter, QDialog, QHBoxLayout, QLabel, QLineEdit, QProgressBar, QScrollArea, QVBoxLayout, QWidget,
+    QHBoxLayout, QLabel, QProgressBar, QScrollArea, QVBoxLayout, QWidget,
 )
 
-from .. import catalog, devices, naming, system, transport
+from .. import catalog, devices, models, naming, shapes, system, transport, via
 from ..keyboard import Keyboard
-from ..transport import DeviceError
+from ..transport import AccessError, DeviceError
 from . import theme
 from . import mouse_session
+from .model_dialog import ALL, KINDS, NONE, TALL_ENTER, ModelDialog
 from .mouse_session import MouseSession
 from .session import READING, WAITING, Session, Worker
+from .which import Which
 from .widgets import Choice, battery_bar, button, label, panel, row
 
-SECTIONS = (("Keyboards", lambda d: d.kind == "keyboard" and d.link != "Built in"),
-            ("Mice and touchpads", lambda d: d.kind != "keyboard" and d.link != "Built in"),
+SECTIONS = (("New: choose what it is", lambda d: d.asks),
+            ("Keyboards", lambda d: not d.asks and d.kind == "keyboard" and d.link != "Built in"),
+            ("Mice and touchpads", lambda d: not d.asks and d.kind != "keyboard" and d.link != "Built in"),
             ("This computer", lambda d: d.link == "Built in"))
 
 
-KINDS = (("Keyboard", "keyboard"), ("Mouse", "mouse"), ("Both, with one receiver", devices.BOTH))
 LOOK_MS, HIDDEN_MS, PEEK_SECONDS = 2000, 30_000, 600
 
 
@@ -42,6 +46,7 @@ class DevicesPage(QWidget):
     ask_for = Signal(object)                  # device
     options = Signal()
     charged = Signal()                        # a battery or a name changed
+    told = Signal(object)                     # device whose model or layout the user chose
 
     def __init__(self, session: Session, mouse: MouseSession, scanner=scan, asker=Keyboard.open):
         super().__init__()
@@ -53,8 +58,13 @@ class DevicesPage(QWidget):
         self._boards: list[str] = []
         self._openers: dict = {}
         self._peeked: dict[str, tuple] = {}   # address -> (percent, charging), when next to ask
+        self._closed: set[str] = set()        # devices whose battery the system does not let this app read yet
         self._models: dict[str, str] = {}     # address -> model of a keyboard that is not the active one
         self._charges: list[devices.Charge] = []
+        self._said: set[str] = set()          # receivers the user sorted since they were connected
+        self.which = Which(self.window, self)
+        self.which.found.connect(self._showed)
+        self._use_choices()
         self.in_use = None                    # address of the device that is open on its own page
         self._shown, self._status, self._scanned = None, WAITING, False
         self.title, self.detail = label("Your devices", "start"), label("", "muted", True)
@@ -117,6 +127,7 @@ class DevicesPage(QWidget):
 
     def close_worker(self) -> None:
         self._timer.stop()
+        self.which.stop()
         self._worker._pool.shutdown(wait=True)
 
     def start(self) -> None:
@@ -135,17 +146,44 @@ class DevicesPage(QWidget):
         super().hideEvent(event)
 
     def _told(self) -> list:
-        return devices.as_told(self._scan, self.session.preferences.get("kinds", {}))
+        return [replace(d, asks=d.asks and not self._speaks(d)) for d in
+                devices.as_told(self._scan, self.session.preferences.get("kinds", {}))]
+
+    def _speaks(self, device) -> bool:
+        """Its own driver knows what it is, or is finding out."""
+        return device.address == self.mouse.address or self._has_settings(device.address)
+
+    def _showed(self, address: str, kind: str) -> None:
+        """A receiver whose name says nothing has sent keys or movements."""
+        device = next((d for d in self._scan if d.address == address), None)
+        if device and address not in self._said and self.kind_of(device) not in (kind, devices.BOTH):
+            self._keep_kind(device, kind)
+
+    def _watch(self) -> None:
+        here = {d.address for d in self._scan}
+        self._said &= here                    # another device may be behind the next receiver in this port
+        unknown = [d for d in self._scan if not d.sure and d.address not in self._said and not (d.address == self.mouse.address and self.mouse.state)]
+        self.which.watch(unknown, [d for d in self._scan if d not in unknown])
 
     def set_kind(self, device, kind: str) -> None:
         """The user knows better what a device is."""
-        key = device.key.removesuffix(":mouse")
-        self.session.preferences.set("kinds", {**self.session.preferences.get("kinds", {}), key: kind})
+        self._said.add(device.address.removesuffix(":mouse"))
+        self._watch()
+        self._keep_kind(device, kind)
+
+    def _keep_kind(self, device, kind: str) -> None:
+        self.session.preferences.set("kinds", {**self.session.preferences.get("kinds", {}), device.place: kind})
         self._found = self._told()
         self.refresh()
 
     def kind_of(self, device) -> str:
-        return self.session.preferences.get("kinds", {}).get(device.key.removesuffix(":mouse"), device.kind)
+        """As the user would choose it; empty if nobody knows yet."""
+        return self.session.preferences.get("kinds", {}).get(device.place) or ("" if device.asks else device.kind)
+
+    def _choices(self, device) -> str | None:
+        """The kind to mark on the card of a device that may be something else, or nothing if it is certain."""
+        confirmed = device.address == self.mouse.address and self.mouse.state or self._has_settings(device.address)
+        return None if device.sure or confirmed else self.kind_of(device)
 
     def rescan(self) -> None:
         if self._worker.busy:
@@ -153,7 +191,10 @@ class DevicesPage(QWidget):
 
         def done(result):
             self._scan, self._boards, self._openers = result
+            self._watch()
             self._found = self._told()
+            if not self._scanned:
+                self._worker._submit(shapes.names, lambda _names: None, lambda _error: None)      # ready when it is asked for
             self._scanned = True
             self.refresh()
 
@@ -177,6 +218,9 @@ class DevicesPage(QWidget):
                     known = driver.peek()
                 finally:
                     driver.close()
+                self._closed.discard(device.address)
+            except AccessError:
+                self._closed.add(device.address)
             except (DeviceError, OSError):
                 pass                          # asleep; the last known level stays
             self._peeked[device.address] = known, now + PEEK_SECONDS
@@ -247,6 +291,8 @@ class DevicesPage(QWidget):
         out = self._card_of(device)
         if device.address in self._models and self._models[device.address]:
             out.update(name=self._models[device.address], sure=True)
+        if chosen := shapes.CHOSEN.get(device.key, {}).get("model"):
+            out.update(name=chosen, sure=True)
         out["own"] = out["name"]
         if self.session.preferences.get("names", {}).get(device.key):
             out["sure"] = True
@@ -265,7 +311,17 @@ class DevicesPage(QWidget):
         if not sure and remembered and not failed:
             name, sure = remembered, True
         out = {"icon": device.kind, "name": name, "sure": sure, "text": device.link, "battery": device.battery,
-               "charging": device.charging, "allow": False, "note": ""}
+               "charging": device.charging, "allow": False, "note": "", "kind": self._choices(device)}
+        if device.asks:
+            maker = naming.brand(device.vendor)
+            alike = [d.address for d in self._found if d.asks and d.place.partition("@")[0] == device.place.partition("@")[0]]
+            number = f" {alike.index(device.address) + 1}" if len(alike) > 1 and device.address in alike else ""
+            port = re.fullmatch(r"\d+-([\d.]+)", device.address)
+            out.update(icon="receiver" if device.receiver else device.kind,
+                       name=" ".join(filter(None, (maker, "2.4G receiver"))) + number if device.receiver else device.name + number,
+                       text=f"{device.link} port {port[1]}" if port else device.link,
+                       note="Its maker uses the same receiver for keyboards and mice. What is it?" if device.receiver
+                       else "It does not say what it is. Please choose.")
         if device.link == "Built in":
             out["icon"] = "laptop" if device.kind == "keyboard" else device.kind
         if device.kind == "keyboard" and device.address in self._boards:
@@ -302,6 +358,8 @@ class DevicesPage(QWidget):
             told = getattr(self._openers[device.address], "name", "")
             if not sure and told:
                 out.update(name=told, sure=True)
+            if device.address in self._closed and device.battery is None and not self._has_settings(device.address):
+                out.update(note="Its battery level can be shown once access is allowed.", allow=True)
         return out
 
     def _remember(self, device, name: str) -> None:
@@ -325,7 +383,9 @@ class DevicesPage(QWidget):
             return
         self._shown = cards
         while self.cards.count():
-            self.cards.takeAt(0).widget().deleteLater()
+            old = self.cards.takeAt(0).widget()
+            old.hide()                         # it goes a moment later; until then it would lie under the new cards
+            old.deleteLater()
         for title, belongs in SECTIONS:
             here = [(d, card) for d, (_, card) in zip(self._found, cards) if belongs(d)]
             if here:
@@ -342,33 +402,91 @@ class DevicesPage(QWidget):
         texts.addWidget(label(card["text"], "muted"))
         if card["note"]:
             texts.addWidget(label(card["note"], "muted", True))
-        frame = Card(card["name"], lambda: self._open(device.address))
+        frame = Card(card["name"], None if device.asks else lambda: self._open(device.address))
         layout = frame.layout()
         layout.addWidget(icon)
         layout.addLayout(texts, 1)
         if card["battery"] is not None:
             layout.addWidget(battery_bar(card["battery"], card["charging"]))
-        if not card["sure"]:
-            layout.addWidget(button("Name it…", lambda: self._name(device, card["own"]), "action",
-                                    "This device does not say which model it is. Choose or type its name"))
+        if card["kind"] is not None:
+            pick = Choice([(text.partition(",")[0], kind) for text, kind in KINDS])
+            pick.set_value(card["kind"])
+            pick.setAccessibleName(f"What {card['name']} is")
+            pick.changed.connect(lambda kind: self.set_kind(device, kind))
+            layout.addWidget(pick)
+        if device.asks:
+            pass                               # its model comes after its kind
+        elif not card["sure"]:
+            layout.addWidget(button("Choose model…", lambda: self.choose_model(device), "action",
+                                    "This device does not say which model it is. Search it in the list, or type its name"))
+        elif device.kind != "touchpad":
+            more = button("⋯", lambda: self.choose_model(device), "more", "Model and layout")
+            more.setAccessibleName(f"Model and layout of {card['name']}")
+            layout.addWidget(more)
         if card["allow"]:
             layout.addWidget(button("Allow access…", lambda: self._allow(device), "primary", "Asks for your password once"))
-        layout.addWidget(button("›", lambda: self._open(device.address), "go", f"Set up {card['name']}"))
+        if not device.asks:
+            layout.addWidget(button("›", lambda: self._open(device.address), "go", f"Set up {card['name']}"))
         return frame
 
-    def _name(self, device, own: str) -> None:
-        kind = self.kind_of(device)
-        dialog = NameDialog(own, self.window(), kind if device.link != "Built in" else "")
+    # ----- the model the user chose -----
+    def _use_choices(self) -> None:
+        """Hand the user's choices to the parts that draw and open keyboards."""
+        get = self.session.preferences.get
+        for store, told in ((shapes.CHOSEN, get("told", {})), (via.CHOSEN, get("told_via", {})),
+                            (models.CHOSEN, {int(board): like for board, like in get("told_boards", {}).items()})):
+            store.clear()
+            store.update(told)
+
+    def _drawing(self, device) -> int:
+        """What can be chosen about the drawing: nothing, if the keyboard describes itself."""
+        if device.kind != "keyboard":
+            return ALL if self.kind_of(device) != "mouse" else NONE
+        if device.address in self._boards and not self._failed(device.address):
+            return TALL_ENTER
+        return NONE if getattr(self._openers.get(device.address), "name", "") else ALL
+
+    def choose_model(self, device) -> None:
+        card, kind = self._describe(device), self.kind_of(device)
+        dialog = ModelDialog(device, naming.best(device)[0] if device.link != "Built in" else card["own"], self.window(),
+                             kind if device.link != "Built in" else "", self._drawing(device), card["own"] if card["sure"] else "")
         if dialog.exec():
-            if dialog.field.text().strip():
-                names = self.session.preferences.get("names", {})
-                self.session.preferences.set("names", {**names, device.key: dialog.field.text().strip()})
-            if dialog.kind.value() not in (None, kind):
+            self._tell(device, {} if dialog.forgotten else dialog.told)
+            if not dialog.forgotten and dialog.kind.value() not in (None, kind):
                 self.set_kind(device, dialog.kind.value())
             self.refresh()
+            self.told.emit(device)
         elif dialog.asked:
             self.ask_for.emit(device)
         dialog.deleteLater()
+
+    def _tell(self, device, told: dict) -> None:
+        """Keep what the user said, and use it to open a keyboard whose number is not listed."""
+        preferences, key = self.session.preferences, device.key
+        before = preferences.get("told", {})
+        names = preferences.get("names", {})
+        if told.get("model") and names.get(key) in shapes.names():      # a model chosen here in an earlier version
+            preferences.set("names", {k: v for k, v in names.items() if k != key})
+        preferences.set("told", {k: v for k, v in before.items() if k != key} | ({key: told} if told else {}))
+        source = shapes.names().get(told.get("model", ""), ("", ""))[1]
+        ident = f"{device.vendor:04x}:{device.product:04x}"
+        others = {k: v for k, v in preferences.get("told_via", {}).items() if k != ident}
+        preferences.set("told_via", others | ({ident: source[4:]} if source.startswith("via:") else {}))
+        path = transport.find(device.address).get(transport.CONTROL) if device.address in self._boards else None
+        board = models.UNKNOWN.get(path) or next((b for b in models.CHOSEN if self._is_board(device, b)), None)
+        if board:
+            others = {k: v for k, v in preferences.get("told_boards", {}).items() if k != str(board)}
+            preferences.set("told_boards", others | ({str(board): int(source[6:])} if source.startswith("board:") else {}))
+        self._use_choices()
+        if board:
+            self._models.pop(device.address, None)
+            if device.address == self.active:
+                self.session.open_again()
+        self.rescan()
+
+    def _is_board(self, device, board: int) -> bool:
+        state = self.session.state
+        return bool(state) and device.address == self.active and state.model.id == board
 
     def device(self, address: str | None):
         return next((d for d in self._found if d.address == address), None)      # it may just have been unplugged
@@ -383,12 +501,17 @@ class DevicesPage(QWidget):
             self.open_mouse.emit()
         elif address in self._boards and not self._failed(address):
             self.open_keyboard.emit(address)
-        elif address in self._openers:
+        elif self._has_settings(address):
             opener = self._openers[address]
             self.open_device.emit(device, lambda: system.Together(opener(), device), "")
         else:
             why = self._status if address in self._boards else self.mouse.status if address == self.mouse.address else ""
+            card = self._describe(device)
+            device = replace(device, battery=card["battery"], charging=card["charging"])
             self.open_device.emit(device, lambda: system.open_system(device), why)
+
+    def _has_settings(self, address: str) -> bool:
+        return address in self._openers and getattr(self._openers[address], "settings", True)
 
     def _failed(self, address: str) -> bool:
         """The keyboard is there but could not be read."""
@@ -397,43 +520,10 @@ class DevicesPage(QWidget):
     def _allow(self, device) -> None:
         def done(_result):
             self._models.clear()
+            self._peeked.clear()
             self.session.try_again()
             self.mouse.try_again()
         self._worker._submit(lambda: system.allow(device), done, lambda error: self.show_banner(error))
-
-
-class NameDialog(QDialog):
-    """For a device that does not tell its model: the user picks it from the known ones, or types a name."""
-
-    def __init__(self, own: str, parent=None, kind: str = ""):
-        super().__init__(parent)
-        self.asked = False
-        self.kind = Choice(KINDS)
-        self.kind.set_value(kind or None)
-        self.setWindowTitle("Which model is it?")
-        self.setFixedWidth(420)
-        self.field = QLineEdit(placeholderText="For example AJAZZ AK680 MAX HE")
-        self.field.setMaxLength(40)
-        completer = QCompleter(naming.suggestions(), self.field)
-        completer.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
-        completer.setFilterMode(Qt.MatchFlag.MatchContains)
-        completer.setMaxVisibleItems(8)
-        completer.popup().setStyleSheet(theme.STYLE)
-        self.field.setCompleter(completer)
-        layout = QVBoxLayout(self)
-        layout.setSpacing(10)
-        layout.addWidget(label("Which model is it?", "heading"))
-        layout.addWidget(label(f"It only calls itself “{own}”. The name is printed on the bottom or the box. "
-                               "Type a few letters to choose from known models.", "muted", True))
-        layout.addWidget(self.field)
-        if kind:
-            layout.addLayout(row(label("It is a"), self.kind, None))
-        layout.addLayout(row(button("Ask to add this model…", self._ask), None, button("Cancel", self.reject),
-                             button("Save", self.accept, "primary")))
-
-    def _ask(self) -> None:
-        self.asked = True
-        self.reject()
 
 
 class Card(QWidget):

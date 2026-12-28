@@ -7,7 +7,7 @@ from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QIcon, QKeySequence, QShortcut
 from PySide6.QtWidgets import QApplication, QHBoxLayout, QMainWindow, QSizePolicy, QStackedWidget, QVBoxLayout, QWidget
 
-from .. import __version__
+from .. import __version__, shapes
 from . import theme
 from .about import AboutDialog, AskDialog, Updater
 from .board import Board
@@ -69,7 +69,7 @@ class MainWindow(QMainWindow):
         self.tabs = Choice([(name, name) for name, _ in TABS], name="tab")
         self.tabs.changed.connect(self.open_tab)
         self.profile = Choice([(str(i + 1), i) for i in range(4)])
-        self.profile.setToolTip("The keyboard keeps four profiles")
+        self.profile.setToolTip("Profiles that the keyboard keeps in its memory")
         self.profile.changed.connect(self._profile)
         self.undo = button("Undo", session.undo, tip="Undo the last key or switch change (Ctrl+Z)")
         self.link = label("", "muted")
@@ -83,7 +83,8 @@ class MainWindow(QMainWindow):
         header.addWidget(self.tabs)
         header.addStretch(1)
         header.addWidget(self.undo)
-        header.addWidget(label("Profile", "muted"))
+        self.profile_text = label("Profile", "muted")
+        header.addWidget(self.profile_text)
         header.addWidget(self.profile)
         footer = QHBoxLayout()
         footer.addWidget(self.status, 1)
@@ -114,6 +115,8 @@ class MainWindow(QMainWindow):
         self.home.ask.connect(self.ask_for_model)
         self.home.ask_for.connect(self.ask_for_model)
         self.home.options.connect(self.show_options)
+        self.home.told.connect(self._told)
+        self.device_page.layout_wanted.connect(lambda device: device and self.home.choose_model(device))
         self.home.charged.connect(self.show_batteries)
         self.device.changed.connect(self._device_battery)
         self.device.loaded.connect(self._device_battery)
@@ -276,6 +279,19 @@ class MainWindow(QMainWindow):
         dialog.exec()
         dialog.deleteLater()
 
+    def _told(self, device) -> None:
+        """The user chose the model or the layout of a device: draw what is open again."""
+        if self.view == DEVICE and self.device.device and self.device.device.key == device.key:
+            self.device.reload()
+        elif self.session.state and device.address == self.home.active:
+            self._draw_board()
+            self.refresh()
+
+    def _draw_board(self) -> None:
+        state, device = self.session.state, self.home.device(self.home.active)
+        told = shapes.CHOSEN.get(device.key, {}) if device else {}
+        self.board.set_model(state.model.id, state.factory.keys, bool(told.get("iso")))
+
     def ask_for_model(self, device=None) -> None:
         dialog = AskDialog(self.home.found, self, device, self.home.names(own=False))
         dialog.exec()
@@ -325,8 +341,10 @@ class MainWindow(QMainWindow):
 
     def _loaded(self) -> None:
         state = self.session.state
-        self.board.set_model(state.model.id, state.factory.keys)
+        self._draw_board()
         self.profile.limit(range(state.model.profiles))
+        for part in (self.profile_text, self.profile):
+            part.setVisible(state.model.profiles > 1)
         self.tabs.limit([tab for tab, _ in TABS if state.model.switches or tab not in MAGNETIC_TABS])
         if not state.model.switches and self.tabs.value() in MAGNETIC_TABS:
             self.open_tab("Keys")

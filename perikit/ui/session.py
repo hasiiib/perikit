@@ -141,6 +141,12 @@ class Session(Worker):
         self._retry = 0
         self.check()
 
+    def open_again(self) -> None:
+        """Start over, because the same keyboard is now taken for another model."""
+        if self._board is not None:
+            self._drop()
+        self.try_again()
+
     def _drop(self) -> None:
         self._end_reader()
         board, self._board, self.state, self.undo_change = self._board, None, None, None

@@ -15,7 +15,7 @@ import time
 from dataclasses import replace
 from pathlib import Path
 
-from . import actions, lamps, shell
+from . import actions, lamps, layout, shapes, shell
 from .devices import Device
 from .driver import LIGHTING, Control, Driver, Keymap
 from .keycodes import LINUX_NAME, MEDIA, PC_SCAN
@@ -23,38 +23,19 @@ from .layout import GAP, UNIT, Place
 from .transport import DeviceError
 
 SHARED, MICE = "All keyboards on this computer", "All mice on this computer"
-FULL = (
-    (0, "41 0|58 2|59 3|60 4|61 5|62 6.5|63 7.5|64 8.5|65 9.5|66 11|67 12|68 13|69 14|70 15.25|71 16.25|72 17.25"),
-    (1.25, "53 0|30 1|31 2|32 3|33 4|34 5|35 6|36 7|37 8|38 9|39 10|45 11|46 12|42 13 2|73 15.25|74 16.25|75 17.25|"
-           "83 18.5|84 19.5|85 20.5|86 21.5"),
-    (2.25, "43 0 1.5|20 1.5|26 2.5|8 3.5|21 4.5|23 5.5|28 6.5|24 7.5|12 8.5|18 9.5|19 10.5|47 11.5|48 12.5|49 13.5 1.5|"
-           "76 15.25|77 16.25|78 17.25|95 18.5|96 19.5|97 20.5|87 21.5 1 2"),
-    (3.25, "57 0 1.75|4 1.75|22 2.75|7 3.75|9 4.75|10 5.75|11 6.75|13 7.75|14 8.75|15 9.75|51 10.75|52 11.75|40 12.75 2.25|"
-           "92 18.5|93 19.5|94 20.5"),
-    (4.25, "225 0 2.25|29 2.25|27 3.25|6 4.25|25 5.25|5 6.25|17 7.25|16 8.25|54 9.25|55 10.25|56 11.25|229 12.25 2.75|"
-           "82 16.25|89 18.5|90 19.5|91 20.5|88 21.5 1 2"),
-    (5.25, "224 0 1.25|227 1.25 1.25|226 2.5 1.25|44 3.75 6.25|230 10 1.25|231 11.25 1.25|101 12.5 1.25|228 13.75 1.25|"
-           "80 15.25|81 16.25|79 17.25|98 18.5 2|99 20.5"),
-)
+KEYS = tuple(usage for usage in PC_SCAN if usage < 104 or usage >= 224)      # what a drawing can hold
 BUTTONS = ("Left", "Right", "Middle", "Back", "Forward")
 HOLD = bytes(4)                                # a disabled key
 
 
-def keyboard_places() -> list[Place]:
-    """A full-size keyboard; the slot of a key is its HID usage."""
-    out = []
-    for y, text in FULL:
-        for item in text.split("|"):
-            usage, x, *size = item.split()
-            w, h = (float(v) for v in (*size, *(1, 1)[len(size):]))
-            name = actions.USAGES[int(usage)]
-            name = name[2:] if name[:2] in ("L ", "R ") else name.removeprefix("Num ")
-            out.append(Place(int(usage), name, float(x) * UNIT, y * UNIT, w * UNIT - GAP, h * UNIT - GAP))
-    return out
+def keyboard_places(keys=None) -> list[Place]:
+    """A drawing whose slots are HID usages. Keys without one, such as Fn, get a number below zero."""
+    return [Place(k.usage or -1 - i, layout.label(k.entry), k.x, k.y, k.w, k.h)
+            for i, k in enumerate(keys or shapes.standard("full"))]
 
 
-def mouse_places() -> list[Place]:
-    return [Place(i, name, i * 2.2 * UNIT, 0, 2.1 * UNIT - GAP, 2.4 * UNIT) for i, name in enumerate(BUTTONS)]
+def mouse_places(there=range(5)) -> list[Place]:
+    return [Place(i, BUTTONS[i], at * 2.2 * UNIT, 0, 2.1 * UNIT - GAP, 2.4 * UNIT) for at, i in enumerate(there)]
 
 
 class System(Driver):
@@ -64,6 +45,7 @@ class System(Driver):
     remaps: tuple[str, ...] = ("keyboard",)
     note = "These changes are kept on this computer, not in the device."
     skip: frozenset[int] = frozenset()         # keys this system cannot reassign
+    drawn_by: str | None = None                              # what the drawing was chosen by, if a keyboard has none of its own
     skipped: tuple[str, ...] = ()              # settings the device has itself
     lamp: lamps.Lamp | None = None             # the light under a laptop's own keyboard
     light_denied, light_note = False, ""
@@ -78,12 +60,21 @@ class System(Driver):
         self.controls, self.values = [], {}
         if self.kind in self.remaps:
             keyboard = self.kind == "keyboard"
-            self.places = [p for p in (keyboard_places() if keyboard else mouse_places()) if p.slot not in self.skip]
-            own = {p.slot: actions.key(p.slot) if keyboard else bytes([1, 0, 0xF0 + p.slot, 0]) for p in self.places}
-            self.layers = [Keymap("Keys" if keyboard else "Buttons", {**own, **self._stored()}, own)]
+            if keyboard:
+                keys, self.drawn_by = shapes.for_device(self.device)
+                self.places = keyboard_places(keys)
+                # Every key counts, also one the drawing leaves out: it may have been changed before.
+                own = {usage: actions.key(usage) for usage in KEYS if usage not in self.skip}
+                if any(place.slot == 50 for place in self.places):       # systems treat both keys beside Enter as one
+                    own[50] = actions.key(49)
+            else:
+                self.places = mouse_places(self._buttons())
+                own = {p.slot: bytes([1, 0, 0xF0 + p.slot, 0]) for p in self.places}
+            self.own = own
+            self.layers = [Keymap("Keys" if keyboard else "Buttons", {**own, **{s: e for s, e in self._stored().items() if s in own}}, own)]
             self.actions = self._groups(keyboard)
             if keyboard:
-                self.note += " The drawing is a full-size keyboard; keys yours does not have do nothing."
+                self.note += " Does the drawing look different from your keyboard? Choose Layout."
         self._load_settings()
         self.controls = [c for c in self.controls if c.key not in self.skipped]
 
@@ -171,6 +162,10 @@ class System(Driver):
         return True
 
     # What each system fills in.
+    def _buttons(self) -> list[int]:
+        """The buttons this mouse has, of the five in BUTTONS."""
+        return list(range(len(BUTTONS)))
+
     def _target(self, entry: bytes):
         """The system's own code for an action, or nothing if it has none."""
 
@@ -239,6 +234,19 @@ _GNOME = {
 }
 
 
+def inputs(device: Device, what: str) -> list[int]:
+    """What the kernel says about each input of a device, as numbers whose bits have a meaning."""
+    out = []
+    for event in Path("/sys/class/input").glob("event*/device"):
+        try:
+            if [int((event / "id" / part).read_text(), 16) for part in ("vendor", "product")] == [device.vendor, device.product]:
+                words = (event / what).read_text().split()
+                out.append(sum(int(word, 16) << 64 * i for i, word in enumerate(reversed(words))))
+        except (OSError, ValueError):
+            continue                           # unplugged just now
+    return out
+
+
 class Linux(System):
     remaps = ("keyboard", "mouse")
     skip = frozenset({72})                     # Pause has no single scan code
@@ -255,6 +263,13 @@ class Linux(System):
             code = PC_SCAN[slot]
             return f"{code & 0xFF | (0x80 if code > 0xFF else 0):x}"
         return f"{0x70000 + slot:x}"
+
+    def _buttons(self):
+        """A button that was changed before may be missing from the kernel's list, so it counts too."""
+        flags = inputs(self.device, "capabilities/key")
+        kept = self._sections().get(self._match, {})
+        has = [i for i in range(len(BUTTONS)) if any(bits >> 0x110 + i & 1 for bits in flags) or self._scan(i) in kept]
+        return has if len(has) > 1 else super()._buttons()
 
     def _target(self, entry):
         if entry[0] == 1 and self.kind == "mouse" and 0xF0 <= entry[2] <= 0xF4:
@@ -280,8 +295,8 @@ class Linux(System):
 
     def _stored(self):
         kept = self._sections().get(self._match, {})
-        return {p.slot: _ENTRY_OF[kept[scan]] for p in self.places
-                if (scan := self._scan(p.slot)) in kept and kept[scan] in _ENTRY_OF}
+        return {slot: _ENTRY_OF[kept[scan]] for slot in self.own
+                if (scan := self._scan(slot)) in kept and kept[scan] in _ENTRY_OF}
 
     def _store(self, changed):
         sections = self._sections()
@@ -302,8 +317,11 @@ class Linux(System):
         self._schema = _SCHEMAS[self.kind]
         listed = shell.output("gsettings", "list-recursively", self._schema) if self._gnome() else None
         known = dict(line.split(" ", 2)[1:] for line in (listed or "").splitlines() if line.count(" ") >= 2)
+        lacks = set()
+        if self.kind == "touchpad" and (flags := inputs(self.device, "properties")) and not any(bits & 4 for bits in flags):
+            lacks.add("click-method")          # it has buttons of its own
         for control in _GNOME[self.kind]:
-            if control.key in known:
+            if control.key in known and control.key not in lacks:
                 self.values[control.key] = self._parse(known[control.key], control)
                 self.controls.append(control)
 
@@ -401,11 +419,11 @@ class Windows(System):
         back = {scan: actions.key(usage) for usage, scan in PC_SCAN.items()}
         back |= {scan: bytes([3, 0, usage & 0xFF, usage >> 8]) for usage, (_, scan) in MEDIA.items() if scan}
         now = self._current()
-        return {p.slot: back.get(now[PC_SCAN[p.slot]], HOLD) for p in self.places if PC_SCAN[p.slot] in now}
+        return {slot: back.get(now[PC_SCAN[slot]], HOLD) for slot in self.own if PC_SCAN[slot] in now}
 
     def _store(self, changed):
         import ctypes
-        ours = {PC_SCAN[p.slot] for p in self.places}
+        ours = {PC_SCAN[slot] for slot in self.own}
         wanted = {old: new for old, new in self._current().items() if old not in ours}
         wanted |= {PC_SCAN[s]: self._target(e) or 0 for s, e in changed.items()}
         call = (f'add "HKLM\\{_SCAN_KEY}" /v "Scancode Map" /t REG_BINARY /d {pack_scancodes(wanted).hex()} /f' if wanted

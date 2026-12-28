@@ -44,7 +44,8 @@ def icon() -> Path:
 def bundle() -> Path:
     WORK.mkdir(exist_ok=True)
     data = [f"--add-data={ROOT / 'perikit' / name}{os.pathsep}{target}" for name, target in (
-        ("models.json", "perikit"), ("layout.json", "perikit"), ("via.json.xz", "perikit"), ("devices.rules", "perikit"),
+        ("models.json", "perikit"), ("layout.json", "perikit"), ("via.json.xz", "perikit"), ("shapes.json.xz", "perikit"),
+        ("devices.json.xz", "perikit"), ("devices.rules", "perikit"),
         ("gnome", "perikit/gnome"), ("ui/icons", "perikit/ui/icons"))]
     run(sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--windowed", "--onedir", "--name", APP,
         "--icon", icon(), "--distpath", WORK / "out", "--workpath", WORK / "tmp", "--specpath", WORK,

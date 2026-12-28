@@ -1,0 +1,1802 @@
+# Models sold in Bangladesh: k(eyboard) or m(ouse), name, size of the keyboard if the shop tells it
+k|8BitDo 108
+k|8BitDo 87
+k|A4Tech 3000N
+k|A4Tech 3000N V-TRACK
+k|A4Tech Bloody AT75
+k|A4Tech Bloody AT87
+k|A4Tech Bloody AT98
+k|A4Tech Bloody B135N
+k|A4Tech Bloody B230N
+k|A4Tech BLOODY B760
+k|A4Tech Bloody B810R
+k|A4Tech Bloody LK70
+k|A4Tech Bloody MS76
+k|A4Tech Bloody Q135 Illuminate
+k|A4Tech Bloody S520N
+k|A4Tech Bloody S98 AVIATOR
+k|A4Tech Bloody S98 NARAKA
+k|A4Tech Bloody WS98
+k|A4Tech FB2535C
+k|A4Tech FB2800C
+k|A4Tech FBK25
+k|A4Tech FBK27C AS
+k|A4Tech FBK30
+k|A4Tech FBK36C AS
+k|A4Tech FBX50C
+k|A4Tech FBX51C|65
+k|A4Tech FX51|65
+k|A4Tech FBX53C
+k|A4Tech FBX55C
+k|A4Tech FBX70C
+k|A4Tech FBX72C
+k|A4Tech FG1010
+k|A4Tech FG1010 Black-Blue
+k|A4Tech FG1010 Black-Orange
+k|A4Tech FG1035
+k|A4Tech FG1112
+k|A4Tech FG1200S
+k|A4Tech FG2200
+k|A4Tech FG2300
+k|A4Tech FK10
+k|A4Tech FK11
+k|A4Tech FK25
+k|A4Tech FX60H
+k|A4Tech FX61 Mini
+k|A4Tech FX70
+k|A4Tech KB8A
+k|A4Tech KK-3330
+k|A4Tech KL40
+k|A4Tech KR-83 Comfort
+k|A4Tech KR-85 Comfort Round-edge
+k|A4Tech KRS-82
+k|A4Tech KRS-82BD
+k|A4Tech KRS-83
+k|A4Tech KRS-85
+k|A4Tech KRS-92
+k|AJAZZ AC067
+k|AJAZZ AF82
+k|AJAZZ AF98 Plus
+k|AJAZZ AK35I V4
+k|AJAZZ AK650
+k|AJAZZ AK680 MAX HE
+k|AJAZZ AK680 V3
+k|AJAZZ AK820|75
+k|AJAZZ AK820 MAX
+k|AJAZZ AK820 MAX HE
+k|AJAZZ AK820 MAX Plus
+k|AJAZZ AK820 Pro
+k|AJAZZ AK820 V2
+k|AJAZZ AK820 V2 PRO 8K
+k|AJAZZ AK870
+k|AJAZZ AK870 Plus
+k|AJAZZ AK870 V2
+k|AJAZZ AK980
+k|AJAZZ AK980 MAX HE
+k|AJAZZ AK980 V2
+k|AJAZZ AK992
+k|AJAZZ AKS075
+k|AJAZZ ALUX 60 HE
+k|AJAZZ MK87
+k|AJAZZ NK104
+k|AJAZZ NK104 AS
+k|AJAZZ NK61
+k|AJAZZ NK68
+k|AJAZZ NK68 V2
+k|AJAZZ NKL61
+k|AJAZZ QS87 Max
+k|AJAZZ QS87 Pro
+k|Apple Magic
+k|ASUS CW100
+k|ASUS M601 ROG Falchion NX
+k|ASUS M602 ROG Falchion Ace
+k|ASUS Marshmallow KW100
+k|ASUS RA05 TUF
+k|ASUS ROG Azoth Extreme
+k|ASUS ROG Azoth M701|75
+k|ASUS ROG Azoth M701 Snow
+k|ASUS ROG CLAYMORE II Modular|tkl
+k|ASUS ROG Falcata
+k|ASUS ROG Falchion Ace M602
+k|ASUS ROG Strix Flare XA01
+k|ASUS U2000
+k|ASUS XA05 ROG Strix Scope
+k|Aula AC101
+k|Aula AC105
+k|Aula AK105
+k|Aula AK205
+k|Aula F2023
+k|Aula F2023-II
+k|Aula F2028
+k|Aula F2058
+k|Aula F2063
+k|Aula F2066-II
+k|Aula F2067 TKL|tkl
+k|Aula F2088
+k|Aula F2090 3-Mode
+k|Aula F2183 3|tkl
+k|Aula F3010
+k|Aula F3018
+k|Aula F3033
+k|Aula F3061
+k|Aula F3068 2-Mode
+k|Aula F3261
+k|Aula F3268
+k|Aula F3287 TKL|tkl
+k|Aula F65
+k|Aula F68
+k|Aula F75
+k|Aula F75 MAX Reaper
+k|Aula F87
+k|Aula HERO 84
+k|Aula S102
+k|Aula S2016
+k|Aula S2022
+k|Aula S2056
+k|Aula S500
+k|Aula SOLAKAKA K81
+k|Aula T102
+k|Aula T650
+k|Aula T650 4
+k|Bajeal K100 TKL|tkl
+k|Corsair K70 CORE
+k|Corsair MAKR PRO 75
+k|Corsair VANGUARD AIR 99
+k|Dareu A840 Alpha
+k|Dareu A840 Childhood
+k|Dareu A840 Summer
+k|Dareu A87
+k|Dareu A87 Alpha|tkl
+k|Dareu A87 Childhood|tkl
+k|Dareu A87 Dream|tkl
+k|Dareu A87 KB
+k|Dareu A87 Swallow|tkl
+k|Dareu A87 V2
+k|Dareu A87X Pro
+k|Dareu CK98
+k|Dareu COOL 60 Fire
+k|Dareu COOL 60 Ice Blade
+k|Dareu COOL 68 HE
+k|Dareu EK-880 TKL GLORY|tkl
+k|Dareu EK75
+k|Dareu EK75 Pro
+k|Dareu EK75 RT
+k|Dareu EK807G TKL|tkl
+k|Dareu EK861
+k|Dareu EK861 TRINITY GTR
+k|Dareu EK87
+k|Dareu EK87 GLORY
+k|Dareu EK87 Pro
+k|Dareu EK87 V2
+k|Dareu EK871
+k|Dareu EK871 GTR
+k|Dareu Flex 75
+k|Dareu GT87 TMR
+k|Dareu Mini LK22
+k|Dareu Thunder 68
+k|Dell KB216-BK
+k|Dell KM3322W
+k|Durgod Cavalry 87w
+k|Durgod Hades|65
+k|Durgod K100 HE
+k|Durgod K100w
+k|Durgod K230 Fusion
+k|Durgod K310
+k|Durgod K615w
+k|Durgod K620W
+k|Durgod K710 Hi
+k|Durgod S230
+k|Durgod Taurus K320 Corona
+k|Durgod Taurus K320 Nebula
+k|EWEADN DK63|60
+k|EWEADN DK63 V2|60
+k|EWEADN DK97
+k|EWEADN X75 V2
+k|Fantech ATOM MK886
+k|Fantech ATOM PRO63 MK912
+k|Fantech ATOM PRO83 MK913
+k|Fantech ATOM PRO96 MK914
+k|Fantech ATOM TKL MK876|tkl
+k|Fantech ATOM X63 MK611
+k|Fantech ATOM X66 MK614
+k|Fantech ATOM X83 MK612
+k|Fantech ATOM61 MK211
+k|Fantech ATOM63 MK874V2
+k|Fantech ATOM81 MK875V2
+k|Fantech ATOM96 MK890V2
+k|Fantech FIGHTER K613X Tournament
+k|Fantech FTK-801
+k|Fantech GO K211
+k|Fantech GO KM103
+k|Fantech Go Mochi 101 WK899
+k|Fantech Go Mochi 85 WK898
+k|Fantech K210
+k|Fantech K211
+k|Fantech K3M
+k|Fantech K512 Archer One-Handed
+k|Fantech K611
+k|Fantech K614L Fighter III
+k|Fantech KM100
+k|Fantech KX-302s MAJOR
+k|Fantech Max Core MK852 Sakura
+k|Fantech MAXFIT108 MK855
+k|Fantech MAXFIT61 MK857
+k|Fantech MAXFIT67 MK858
+k|Fantech MAXFIT8 MK921
+k|Fantech MAXFIT81 MK910
+k|Fantech MAXFIT87 MK856
+k|Fantech MAXPOWER MK853
+k|Fantech MAXPOWER MK853 SAKURA
+k|Fantech MK872 Optilite Tournament
+k|Fantech MK882 Pantheon
+k|Fantech MK884 Optiluxs
+k|Fantech MVP861 Commander
+k|Fantech MVP862 COMMANDER
+k|Fantech P31
+k|Fantech P51
+k|Fantech P51 5
+k|Fantech P51 Power 5
+k|Fantech P51 Sakura
+k|Fantech Shikari K515
+k|Fantech Shikari S K515S
+k|Fantech WK-893
+k|Fantech WKM71 AERA ARCH
+k|FuryCube E68 Pro
+k|FuryCube G87
+k|FuryCube IP75
+k|FuryCube IP98
+k|FuryCube K99 Pro
+k|FuryCube M30HE
+k|FuryCube M68HE
+k|FuryCube V68
+k|FuryCube X87
+k|Gamdias ARES E3 2-IN-1
+k|Gamdias AURA GK1
+k|Gamdias HERMES E2 7
+k|Gamdias HERMES E5 2-IN-1
+k|Gamdias HERMES E6 ELITE 2-IN-1
+k|Gamdias HERMES E7
+k|Gamdias HERMES M4
+k|Gamdias Hermes M5A
+k|Gamdias HERMES M6
+k|Gamdias HERMES M7 HYBRID
+k|Gamdias Hermes P2A
+k|Gamdias POSEIDON E2 3-IN-1
+k|Gamdias POSEIDON M3 5-In-1
+k|Geezer Z1
+k|Gigabyte KM6300
+k|Golden Field GF-K101
+k|Golden Field GF-KM605W
+k|Havit Astralforce-1
+k|Havit Gamenote KB870L
+k|Havit Gamenote KB875L
+k|Havit Gamenote KB884L
+k|Havit Gamenote KB890L
+k|Havit Gamenote KB893L
+k|Havit Gamenote KB922L
+k|Havit Gamenote KB926L
+k|Havit HV-KB220BT
+k|Havit HV-KB275L
+k|Havit HV-KB278GCM
+k|Havit HV-KB327
+k|Havit HV-KB419L
+k|Havit HV-KB501CM
+k|Havit HV-KB501CM 4
+k|Havit KB2006
+k|Havit KB2006 Pro
+k|Havit KB220BT
+k|Havit KB220BT Silver-Black
+k|Havit KB224
+k|Havit KB234WB
+k|Havit KB235WB
+k|Havit KB241
+k|Havit KB249
+k|Havit KB250
+k|Havit KB253
+k|Havit KB254GCM
+k|Havit KB257
+k|Havit KB261WB
+k|Havit KB270CM
+k|Havit KB271
+k|Havit KB278GCM
+k|Havit KB376
+k|Havit KB378
+k|Havit KB419L
+k|Havit KB487L
+k|Havit KB487L Multi-Function
+k|Havit KB488L
+k|Havit KB488L Multi-Function
+k|Havit KB505L
+k|Havit KB510L
+k|Havit KB660L
+k|Havit KB838L
+k|Havit KB838L Multi-function
+k|Havit KB866L
+k|Havit KB866L Multi-function
+k|Havit KB868CM 4
+k|Havit KB870L
+k|Havit KB872L
+k|Havit KB875L
+k|Havit KB876L
+k|Havit KB878L
+k|Havit KB878L Gamenote
+k|Havit KB884L
+k|Havit KB885L Gamenote
+k|Havit KB889CM
+k|Havit KB891CM
+k|Havit KB892L
+k|Havit KB893L
+k|Havit KB894CM
+k|Havit KB894CM 4-in-1
+k|Havit KB895L
+k|Havit KB897CM
+k|Havit KB899L
+k|Havit KB907CM
+k|Havit KB907CM 4-in-1
+k|Havit KB922L
+k|Havit KB926L
+k|HP GK100F
+k|HyperX Alloy Core
+k|HyperX Alloy FPS Pro CHERRY
+k|HyperX Alloy Origins
+k|HyperX Alloy Origins Aqua
+k|HyperX Alloy Origins Core
+k|HyperX Alloy Origins Core Aqua
+k|iMICE AK-200
+k|iMICE AN-100
+k|iMICE AN-500
+k|iMICE AN-800
+k|iMICE GK-100
+k|iMICE GK-170
+k|iMICE GK-300
+k|iMICE GK-450 4
+k|iMICE GK-480 4
+k|iMICE K-818
+k|iMICE Km-760
+k|iMICE KM-900
+k|iMICE WK-101
+k|Inphic K2
+k|Jedel GK105
+k|Jedel GK106
+k|Jedel K15
+k|Jedel K26
+k|Jedel K29
+k|Jedel K31
+k|Jedel K500
+k|Jedel K601
+k|Jedel KB-1000
+k|Jedel KL-114
+k|Jedel KL-122
+k|Jedel KL-123
+k|Jedel KL-128
+k|Jedel KL-139
+k|Jedel KL68 61|60
+k|Jedel WESDAR V2
+k|Jedel WKL-100
+k|Jedel WS732
+k|Keychron B1 Pro
+k|Keychron B6 Pro
+k|Keychron K2 HE
+k|Keychron K3 Max
+k|Keychron K3 Max SE QMK
+k|Keychron K8 Max
+k|Lingbao MK75
+k|Logitech Ergo Series Wave
+k|Logitech G Series G515 RAPID|tkl
+k|Logitech G213 Prodigy
+k|Logitech G316 X 75
+k|Logitech G316 X 98
+k|Logitech G413 SE
+k|Logitech G413 TKL SE|tkl
+k|Logitech G512
+k|Logitech G512 LIGHTSYNC
+k|Logitech G515 Lightspeed TKL|tkl
+k|Logitech G515 RAPID TKL Low|tkl
+k|Logitech G515 TKL|tkl
+k|Logitech G813 LIGHTSYNC
+k|Logitech K120
+k|Logitech K250
+k|Logitech K380S PEBBLE
+k|Logitech K400 PLUS
+k|Logitech MK215
+k|Logitech MK220
+k|Logitech MK220 Black-Grey
+k|Logitech MK235
+k|Logitech MK240
+k|Logitech MK250
+k|Logitech MK270R
+k|Logitech MK275
+k|Logitech MK275 Black-Blue
+k|Logitech MK295
+k|Logitech MK345
+k|Logitech MK540
+k|Logitech MK540 Advanced
+k|Logitech Pebble
+k|Logitech Pebble 2
+k|Logitech Pebble 2 Tonal
+k|Logitech POP Icon
+k|Logitech PRO X TKL RAPID|tkl
+k|Logitech Rugged Folio
+k|Logitech Wave
+k|Machenike K500-B61
+k|Machenike KZ104|full
+k|Machenike KZ75
+k|MageGee Captain72
+k|MageGee Captain87
+k|MageGee GK960
+k|MageGee Light100
+k|MageGee Light84
+k|MageGee Light87
+k|MageGee MK-BOX
+k|MageGee SKY87
+k|MageGee SKY98
+k|MageGee Star61
+k|MageGee TS91
+k|Marvo CM310
+k|MCHOSE Ace 60 Pro
+k|MCHOSE Ace 68
+k|MCHOSE Ace 68 Air
+k|MCHOSE Ace 68 Turbo
+k|MCHOSE G75 Pro
+k|MCHOSE G87
+k|MCHOSE G98 Pro
+k|MCHOSE GX87S
+k|MCHOSE Jet 75 HE
+k|MCHOSE K87
+k|MCHOSE K99
+k|MCHOSE Mix 87
+k|MCHOSE UT98
+k|MCHOSE X75
+k|MCHOSE Z75
+k|MCHOSE Z75S
+k|Meetion C4120
+k|Meetion C4130
+k|Meetion C510 2
+k|Meetion MINI 4000
+k|Meetion MK008 Pro
+k|Meetion MK009
+k|Meetion MT-C011
+k|Meetion MT-C4120 Little
+k|Meetion MT-C4130
+k|Meetion MT-C500 4
+k|Meetion MT-C510
+k|Meetion MT-K200
+k|Meetion MT-K300
+k|Meetion MT-K400 Mini
+k|Meetion MT-K410
+k|Meetion MT-K800
+k|Meetion MT-K800 Colored Big
+k|Meetion MT-K9320
+k|Meetion MT-K9420
+k|Meetion MT-KB015
+k|Meetion MT-MK005
+k|Meetion MT-MK005BT
+k|Meetion MT-MK007
+k|Meetion MT-MK01
+k|Meetion MT-MK04|tkl
+k|Meetion MT-MK04 TKL|tkl
+k|Meetion MT-MK20
+k|Meetion MT-MK500
+k|Meetion MT-MK600MX
+k|Meetion MT-MK600RD
+k|Meetion MT-MK80
+k|Meetion MT-WK410
+k|Meetion MT-WK841
+k|Meetion Vibekey B68
+k|Meetion WK410
+k|Micropack Cupid GK-10L
+k|Micropack GC-30 CUPID
+k|Micropack GK-10
+k|Micropack GK-10 CUPID LIGHTING
+k|Micropack GK-20 Apollo
+k|Micropack GK-30 ARES
+k|Micropack K-205
+k|Micropack K-310W
+k|Micropack K-68M
+k|Micropack K203
+k|Micropack K203 Basic
+k|Micropack K206
+k|Micropack K2208
+k|Micropack KM-2005
+k|Micropack KM-205W
+k|Micropack KM-228W iFREE MINI 2
+k|Micropack KM-237W
+k|Micropack KM-238W
+k|Micropack KM-269W
+k|Micropack KM-269W Navy
+k|Microsoft Surface Pro 12-inch
+k|Microsoft Surface Pro Signature
+k|Mofii 666
+k|Mofii AK-96
+k|Mofii Geezer G5
+k|Mofii Geezer G7 Mixed
+k|Mofii GEEZER Z5
+k|Mofii I Bean
+k|Mofii SK-058
+k|Mofii SK-701
+k|Mofii SK-708TM
+k|Mofii SK-711TM
+k|Mofii SMK-617376AG
+k|Mofii SMK-639
+k|Mofii SMK-701M13SAG
+k|Mofii Sweet
+k|Mofii Sweet Mixed
+k|Mofii Sweet Pure
+k|Mofii X210
+k|Monka 3087
+k|Monka 3087 Pro V2
+k|Monka A75
+k|Monka K100
+k|Monka K75
+k|MotoSpeed K70L 7-Colorful
+k|MSI FORGE GK100
+k|MSI Forge GK300
+k|MSI VIGOR GK20
+k|MSI VIGOR GK30
+k|NZXT Function|tkl
+k|NZXT Function MiniTKL
+k|Onikuma G32
+k|Onikuma G52
+k|Onikuma G67
+k|Onikuma G69
+k|Onikuma G69 ARGB
+k|Onikuma G80
+k|Onikuma G83
+k|Onikuma MT603
+k|Onikuma MT706
+k|Onikuma MT707
+k|Onikuma MT902
+k|Onikuma TZ3006
+k|Onikuma TZ3006 3
+k|Onikuma TZ5006
+k|Onikuma TZ5006 5
+k|Onikuma TZ5008 5
+k|PC Power 403
+k|PC Power 602
+k|PC Power 603
+k|PC Power 604
+k|PC Power Flare
+k|PC Power Fury
+k|PC Power K110
+k|PC Power K63 HE
+k|PC Power K68
+k|PC Power K8
+k|PC Power K82
+k|PC Power K87
+k|PC Power K98
+k|PC Power KINGHT SILENT-98
+k|PC Power KM02G
+k|PC Power KMO2G
+k|PC Power KMO2W
+k|PC Power L801TA
+k|PC Power L803B
+k|PC Power Lighting
+k|PC Power Mini
+k|PC Power PCGKY601
+k|PC Power PCK-126 Mini
+k|PC Power PCK-161
+k|PC Power PCK-226 + PCM-936
+k|PC Power PGC001D105
+k|PC Power PGC1000 4
+k|PC Power PGC303Y103
+k|PC Power PGC4IN1
+k|PC Power PGC800 4
+k|PC Power PGC801A105
+k|PC Power PGC801BG13
+k|PC Power PGC801DG17
+k|PC Power PGC801G12
+k|PC Power PGC801TA01
+k|PC Power PGC900 4
+k|PC Power PMK-01
+k|PC Power Silent-98
+k|PC Power Thock 81
+k|Prolink GMK-1003M
+k|Prolink PCCM-2003
+k|Prolink PCWM-7003
+k|Prolink PCWM-7005
+k|Prolink PKCM-2007
+k|Rapoo 8000GT
+k|Rapoo 8000M
+k|Rapoo 8000S
+k|Rapoo 8210M
+k|Rapoo 8810ME
+k|Rapoo 9010M
+k|Rapoo 9050S
+k|Rapoo 9350S
+k|Rapoo 9500M
+k|Rapoo 9560M
+k|Rapoo 9900M
+k|Rapoo E900T
+k|Rapoo E9050L
+k|Rapoo E9310M
+k|Rapoo E9350L
+k|Rapoo ESK750-98
+k|Rapoo GK500
+k|Rapoo GK500-87
+k|Rapoo K800
+k|Rapoo K8000M
+k|Rapoo MT510PRO
+k|Rapoo NK1800
+k|Rapoo NK1900
+k|Rapoo NK2600
+k|Rapoo NK2600 Spill- Resistant
+k|Rapoo NK8000
+k|Rapoo Ralemo Pre 5
+k|Rapoo V500 PRO
+k|Rapoo V500 SE
+k|Rapoo V500PRO-98
+k|Rapoo V50S
+k|Rapoo V50S-98
+k|Rapoo V700-8A
+k|Rapoo V700DIY-75
+k|Rapoo V700DIY-98
+k|Rapoo V700RGB Alloy
+k|Rapoo X130 PRO
+k|Rapoo X1500
+k|Rapoo X1800 PRO
+k|Rapoo X1800S
+k|Rapoo X2100
+k|Rapoo X260S
+k|Razer BlackWidow Lite
+k|Razer BlackWidow Lite Stormtrooper
+k|Razer BlackWidow V3
+k|Razer Cynosa V2 Chroma
+k|Razer Huntsman Mini|60
+k|Razer Huntsman Tournament
+k|Razer Level Up Bundle- Cynosa
+k|Razer Ornata V2 Hybrid Chroma
+k|Razer Pro Type
+k|Redragon ADITYA K513
+k|Redragon BK-7543
+k|Redragon BK-8345
+k|Redragon BS-7092
+k|Redragon BS-7543
+k|Redragon BS-8343
+k|Redragon BS-8773
+k|Redragon BS-8773-LI
+k|Redragon BS8772 CB
+k|Redragon BS8772 GC
+k|Redragon BS8772 RP
+k|Redragon Deimos K599
+k|Redragon ELF PRO K649
+k|Redragon Fizz Pro K616
+k|Redragon Garren Pro K656
+k|Redragon K502 Karura 2
+k|Redragon K509 DYAUS 7 Colors
+k|Redragon K512 SHIVA
+k|Redragon K517 Varro
+k|Redragon K521-Rainbow Netherbane
+k|Redragon K521-RGB Netherbane
+k|Redragon K522|60
+k|Redragon K530 Draconic|60
+k|Redragon K539 Anubis
+k|Redragon K551RGB MITRA
+k|Redragon K552 KUMARA
+k|Redragon K552RGB KUMARA
+k|Redragon K556 DEVARAJAS
+k|Redragon K565R-1 RUDRA
+k|Redragon K568
+k|Redragon K576R DAKSA
+k|Redragon K580RGB VATA
+k|Redragon K582 SURARA
+k|Redragon K586-PRO BRAHMA
+k|Redragon K587 PRO MAGIC-WAND
+k|Redragon K588 PRO BROADSWORD
+k|Redragon K596 VISHNU
+k|Redragon K608 Valheim
+k|Redragon K616 Fizz Pro
+k|Redragon K617 FIZZ|60
+k|Redragon K617GGB-MP
+k|Redragon K617GGB-MP FIZZ
+k|Redragon K618 HORUS
+k|Redragon K628 Pollux|75
+k|Redragon K628 PRO Pollux|75
+k|Redragon K630 Dragonborn|60
+k|Redragon K631 Castor|65
+k|Redragon K641 Shaco Pro
+k|Redragon K643
+k|Redragon K644 SE CARAXES
+k|Redragon K649 ELF Pro
+k|Redragon K656 Garen Pro
+k|Redragon K662 Black-Gray
+k|Redragon K662 Gray-Black
+k|Redragon K671 Sindri
+k|Redragon K705 WG-R-PRO
+k|Redragon K707 WBB-RGB
+k|Redragon K709 NOVA
+k|Redragon K715 FINKE QMK
+k|Redragon K715 PRO FINKE
+k|Redragon K767-WL-M
+k|Redragon NOVA K709
+k|Redragon RM104 VOLCANO K526-WL
+k|Redragon S107-BA
+k|Redragon S107P-BA
+k|Redragon S107P-BA 4-in-1
+k|Redragon S117
+k|Redragon S137 4
+k|Redragon S177
+k|Redragon SHIVA K515
+k|Redragon Sindri K671
+k|Redragon Star Blade K707
+k|Redragon Varro K517
+k|Redragon VARRO PRO K517 Pro
+k|Robeetle G98|full
+k|Royal Kludge L75
+k|Royal Kludge M65
+k|Royal Kludge M70
+k|Royal Kludge M87
+k|Royal Kludge N80
+k|Royal Kludge R87 PRO
+k|Royal Kludge RK C61
+k|Royal Kludge RK H81
+k|Royal Kludge RK L75
+k|Royal Kludge RK L98
+k|Royal Kludge RK M65
+k|Royal Kludge RK M70
+k|Royal Kludge RK M75
+k|Royal Kludge RK M87
+k|Royal Kludge RK N99
+k|Royal Kludge RK R65
+k|Royal Kludge RK R75
+k|Royal Kludge RK R87
+k|Royal Kludge RK S85
+k|Royal Kludge RK61
+k|Royal Kludge RK61 Plus|60
+k|Royal Kludge RK68 HE
+k|Royal Kludge RK71
+k|Royal Kludge RK92
+k|Royal Kludge RK96
+k|Royal Kludge RK98
+k|Royal Kludge RKM75 HE
+k|Royal Kludge S98
+k|SteelSeries Apex 3
+k|SteelSeries Apex 3 TKL|tkl
+k|SteelSeries Apex 7
+k|SteelSeries Apex 7 TKL|tkl
+k|T-Wolf K220
+k|T-Wolf K68
+k|T-Wolf K81
+k|T-Wolf T13
+k|T-Wolf T15 104|full
+k|T-Wolf T16
+k|T-Wolf T17
+k|T-Wolf T18
+k|T-Wolf T20
+k|T-Wolf T30
+k|T-Wolf T40
+k|T-Wolf T50
+k|T-Wolf T60|60
+k|T-Wolf T65
+k|T-Wolf T70
+k|T-Wolf T78
+k|T-Wolf TF-230
+k|T-Wolf TF100
+k|T-Wolf TF200
+k|T-Wolf TF300
+k|T-Wolf TF330
+k|T-Wolf TF350
+k|T-Wolf TF400 4
+k|T-Wolf TF500
+k|T-Wolf TF600
+k|T-Wolf TF610
+k|T-Wolf TF630
+k|T-Wolf TF770
+k|T-Wolf TF800 4
+k|T-Wolf TF950 5
+k|T-Wolf ZK82
+k|Thunderobot K104
+k|Thunderobot KG3089
+k|Thunderobot KG3089C
+k|Thunderobot KG3089R
+k|Thunderobot VIC68SE
+k|Ugreen KU005
+k|Value-Top KMW1095B
+k|Value-Top KMW1096B
+k|Value-Top KMW1096W
+k|Value-Top KU241B
+k|Value-Top KU410B
+k|Value-Top VT-2920U
+k|Value-Top VT-900U
+k|WiWU FMK-05
+k|XO KB-06
+k|XO KB12
+k|Xtreme K502R
+k|Xtreme K898W
+k|Xtreme KB220S
+k|Xtreme KM71G
+k|Xtreme XJOGOS KB72R
+k|Xtreme XJOGOS KB73R
+k|Xtrike Me CMX-415 4
+k|Xtrike Me GK-803
+k|Xtrike Me GK-916
+k|Xtrike Me GK-918
+k|Xtrike Me GK-979
+k|Xtrike Me GK-980
+k|Xtrike Me GK-985P|60
+k|Xtrike Me GK-986|tkl
+k|Xtrike Me GK-987G
+k|Xtrike Me GK-989
+k|Xtrike Me GK-989 A TKL|tkl
+k|Xtrike Me GK-989 B TKL|tkl
+k|Xtrike Me GK-993W
+k|Xtrike Me GK-994W
+k|Xtrike Me GK-995W
+k|Xtrike Me GMP-290 6D
+k|Xtrike Me KB-229 EN
+k|Xtrike Me KB-303
+k|Xtrike Me KB-306
+k|Xtrike Me KB-309
+k|Xtrike Me KB-418
+k|Xtrike Me KB-508
+k|Xtrike Me KB-512 A
+k|Xtrike Me MK-207
+k|Xtrike Me MK-307
+k|Zifriend A61K|60
+k|Zifriend AG61
+k|Zifriend AG98
+k|Zifriend BD61
+k|Zifriend BD61 61|60
+k|Zifriend BD61S|60
+k|Zifriend H61K|60
+k|Zifriend KA646|60
+k|Zifriend RX75
+k|Zifriend T62
+k|Zifriend TK68|65
+k|Zifriend ZT82
+k|Zifriend ZT98
+m|A4Tech 3000N
+m|A4Tech Bloody A70
+m|A4Tech Bloody A90
+m|A4Tech Bloody ES7
+m|A4Tech Bloody J90S 2 Fire
+m|A4Tech Bloody J95S
+m|A4Tech Bloody J95s 2-FIRE
+m|A4Tech Bloody L65 Max
+m|A4Tech Bloody L65 Max NARAKA
+m|A4Tech Bloody P91S
+m|A4Tech Bloody R36
+m|A4Tech Bloody R72
+m|A4Tech Bloody R72 Pro Duo
+m|A4Tech Bloody R73
+m|A4Tech Bloody R73 Pro
+m|A4Tech Bloody R73 Pro Cypher
+m|A4Tech Bloody R73 Pro Nyx
+m|A4Tech Bloody R90 Plus NARAKA
+m|A4Tech Bloody W70 Max
+m|A4Tech Bloody W72
+m|A4Tech FB10C
+m|A4Tech FB10CS
+m|A4Tech FB12
+m|A4Tech FB2535C
+m|A4Tech FB2800C
+m|A4Tech FB35
+m|A4Tech FB35C
+m|A4Tech FB35CS
+m|A4Tech FB50C Plus
+m|A4Tech FB50CS Plus
+m|A4Tech FG10
+m|A4Tech FG10 Black-Grey
+m|A4Tech FG1010
+m|A4Tech FG1035
+m|A4Tech FG1112
+m|A4Tech FG12
+m|A4Tech FG1200S
+m|A4Tech FG15C
+m|A4Tech FG20
+m|A4Tech FG2200
+m|A4Tech FG2300
+m|A4Tech FG30
+m|A4Tech FG35
+m|A4Tech FG35 Black-Grey
+m|A4Tech FM10
+m|A4Tech FM12
+m|A4Tech FM50 Plus
+m|A4Tech G3-200/200N
+m|A4Tech G3-200N V-TRACK
+m|A4Tech G3-270
+m|A4Tech G3-280/280N Glossy
+m|A4Tech G3-280N
+m|A4Tech G3-300N
+m|A4Tech G3-300N V-Track
+m|A4Tech G3-400N
+m|A4Tech J90 Bloody 2 Fire
+m|A4Tech KK-3330
+m|A4Tech N-530
+m|A4Tech N-530 Illuminate
+m|A4Tech N-70FX
+m|A4Tech N-70FX 7
+m|A4Tech OP-330
+m|A4Tech OP-550NU V-TRACK
+m|A4Tech OP-550S
+m|A4Tech OP-620D 2X
+m|A4Tech OP-620D 2X Click
+m|A4Tech OP-720
+m|A4Tech OP-730D 2X CLICK
+m|AJAZZ AJ039
+m|AJAZZ AJ039 V2
+m|AJAZZ AJ139 V2 MC
+m|AJAZZ AJ139P V3 MAX
+m|AJAZZ AJ159
+m|AJAZZ AJ159 APEX 8KHz
+m|AJAZZ AJ159 NL
+m|AJAZZ AJ159 NL P
+m|AJAZZ AJ159 NL-L Bat Life
+m|AJAZZ AJ159 Pro 8KHz
+m|AJAZZ AJ179
+m|AJAZZ AJ179 NL-L Bat Life
+m|AJAZZ AJ179 V2 MAX
+m|AJAZZ AJ179P
+m|AJAZZ AJ199
+m|AJAZZ AJ199 MAX
+m|AJAZZ AJ200 NL AI MC
+m|AJAZZ i300
+m|AJAZZ NJ01
+m|AJAZZ NJ02
+m|AJAZZ NJ05
+m|AJAZZ NJ07
+m|AJAZZ NJ07 MC
+m|AJAZZ NJ08
+m|AJAZZ NJ08 MC
+m|AJAZZ NJ11 MC
+m|Apple Magic
+m|ASUS CW100
+m|ASUS Marshmallow
+m|ASUS Marshmallow MD100
+m|ASUS MD102
+m|ASUS MD105
+m|ASUS MW103
+m|ASUS MW203
+m|ASUS P307 TUF
+m|ASUS P508 ROG Strix Carry
+m|ASUS P511 ROG Chakram Core
+m|ASUS P704 ROG Chakram
+m|ASUS P705 ROG Pugio II
+m|ASUS P706 ROG Gladius III
+m|ASUS P707 ROG Spatha X
+m|ASUS P713 ROG Harpe Ace
+m|ASUS ProArt MD300
+m|ASUS ProArt MD300 4200 DPI
+m|ASUS ROG Chakram X Origin
+m|ASUS ROG Harpe Ace Mini
+m|ASUS ROG Keris
+m|ASUS ROG Keris II Origin
+m|ASUS ROG Spatha
+m|ASUS SmartO MD200
+m|ASUS U2000
+m|ASUS UT280
+m|ASUS UX300 PRO Hi-res
+m|ASUS WT200
+m|ASUS WT300
+m|ASUS WT425
+m|Aula AC101
+m|Aula AC105
+m|Aula AM104
+m|Aula AM205
+m|Aula AM207
+m|Aula F2023
+m|Aula F2023-II
+m|Aula F3061
+m|Aula F805
+m|Aula F806
+m|Aula F808
+m|Aula F809
+m|Aula F810
+m|Aula F812
+m|Aula F815
+m|Aula F816
+m|Aula F820
+m|Aula H-512
+m|Aula H508
+m|Aula H510
+m|Aula S11
+m|Aula S11 Pro
+m|Aula S12
+m|Aula S13
+m|Aula S18
+m|Aula S20
+m|Aula S35
+m|Aula S50
+m|Aula SC300
+m|Aula SC390
+m|Aula SC520
+m|Aula SC680
+m|Aula SC800
+m|Aula SC900
+m|Aula T102
+m|Aula T650 4
+m|Corsair Glaive
+m|Corsair M75 Air
+m|Corsair SABRE
+m|Cougar REVENGER PRO 4K
+m|Dareu A-918 FREEDOM
+m|Dareu A918X
+m|Dareu A950
+m|Dareu A950 Air
+m|Dareu A950 Pro
+m|Dareu A950 Pro Al-Magnesium Alloy
+m|Dareu A950 Wing
+m|Dareu A950GM
+m|Dareu A960S Storm
+m|Dareu EM901X
+m|Dareu EM903
+m|Dareu EM907 Butterfly
+m|Dareu EM907 Firefly
+m|Dareu EM908 Victor
+m|Dareu EM911
+m|Dareu EM911X
+m|Dareu LM106G
+m|Dareu LM135D
+m|Dareu Vigor LM130
+m|DeepCool MG350 FPS
+m|Dell KM3322W
+m|Dell MS116
+m|Dell WM118
+m|Durgod Hi Click
+m|Durgod V90 Pro
+m|Durgod V95s
+m|EWEADN S7 PLUS
+m|EWEADN S9 V2 Master
+m|EWEADN Z7 Master
+m|Fantech Aria XD7
+m|Fantech Blake S WGC5S
+m|Fantech CRUISER II WG11V2RD
+m|Fantech Cruiser WG11
+m|Fantech CRYPTO II WG7V2
+m|Fantech CRYPTO II WG7V2RD
+m|Fantech Crypto WGC3
+m|Fantech G10 Rhasta
+m|Fantech G13 Rhasta II Pro
+m|Fantech GO KM103
+m|Fantech GO Mochi 101 WK899
+m|Fantech GO W190D
+m|Fantech Go W191
+m|Fantech Go W192
+m|Fantech Go W193
+m|Fantech GO W193D
+m|Fantech Go W605
+m|Fantech Go W606
+m|Fantech Go W607
+m|Fantech Go W608
+m|Fantech GO W609
+m|Fantech Helios Go XD5
+m|Fantech Helios UX3
+m|Fantech HELIOS XD3
+m|Fantech HELIOS XD3 Pro
+m|Fantech HELIOS XD3 Pro Sakura
+m|Fantech HELIOS XD5
+m|Fantech Hive UX2 6
+m|Fantech KANATA S VX9S
+m|Fantech Kanata S WG9S
+m|Fantech Kanata VX9
+m|Fantech Kanata VX9S
+m|Fantech Kanata WG9
+m|Fantech KANATA WG9RD
+m|Fantech Kanata WG9S
+m|Fantech KM100
+m|Fantech KX-302s MAJOR
+m|Fantech MVP861 Commander
+m|Fantech MVP862 COMMANDER
+m|Fantech P51
+m|Fantech P51 5
+m|Fantech P51 Power 5
+m|Fantech P51 Sakura
+m|Fantech PHANTOM II VX6
+m|Fantech RAIGOR Gen III WG12RS
+m|Fantech Raigor II WG10
+m|Fantech Raigor III WG12
+m|Fantech Raigor III WG12R
+m|Fantech T532
+m|Fantech T533
+m|Fantech Tanto E WG13E
+m|Fantech UX1 Hero Ultimate
+m|Fantech VENOM II WGC2
+m|Fantech Venom II WGC2 Vibe
+m|Fantech VX6 Phantom II
+m|Fantech VX7 Crypto
+m|Fantech VX7 Crypto 6
+m|Fantech VX7 Crypto Sakura
+m|Fantech W188
+m|Fantech W189
+m|Fantech W190
+m|Fantech W603 Go
+m|Fantech WG10 Raigor II
+m|Fantech WG9 Kanata
+m|Fantech WGC1 Venom
+m|Fantech WK-893
+m|Fantech WKM71 AERA ARCH
+m|Fantech X11 Daredevil
+m|Fantech X14 Ranger
+m|Fantech X15 Phantom
+m|Fantech X16 V2 Thor II
+m|Fantech X17 Blake
+m|Fantech X17 Pro Blake
+m|Fantech X4S Titan 7
+m|Fantech X8 Combat
+m|Fantech X9
+m|Fantech X9 THOR
+m|Fantech YARI E WG14E
+m|Fantech Zeus X5S
+m|FuryCube G1
+m|FuryCube G13Pro
+m|FuryCube G9
+m|FuryCube G9 Pro
+m|Gamdias ARES E3 2-IN-1
+m|Gamdias AURA GS3
+m|Gamdias AURA GS4
+m|Gamdias HERMES E5 2-IN-1
+m|Gamdias HERMES E6 ELITE 2-IN-1
+m|Gamdias POSEIDON E2 3-IN-1
+m|Gamdias POSEIDON M3 5-In-1
+m|Gigabyte Aorus M2
+m|Gigabyte KM6300
+m|Golden Field GF-M101
+m|Golden Field GF-M301
+m|Golden Field GF-M500 6D
+m|Golden Field GF-M501 6D
+m|Golden Field GF-M601W
+m|Golden Field GF-M602W BK
+m|Golden Field GF-M602W RG
+m|Havit Gamenote HV-MS1001S
+m|Havit GameNote HV-MS1005
+m|Havit GAMENOTE MS1023
+m|Havit Houyi-M2 Pro
+m|Havit Houyi-M3C
+m|Havit Houyi-M4 Pro X
+m|Havit HV-KB501CM 4
+m|Havit HV-MS1003
+m|Havit HV-MS1010
+m|Havit HV-MS1016
+m|Havit HV-MS1020
+m|Havit HV-MS1022
+m|Havit HV-MS1027
+m|Havit HV-MS626GT
+m|Havit HV-MS66GT
+m|Havit HV-MS689
+m|Havit HV-MS753
+m|Havit HV-MS814
+m|Havit HV-MS989GT
+m|Havit KB254GCM
+m|Havit KB261WB
+m|Havit KB270CM
+m|Havit KB278GCM
+m|Havit KB868CM 4
+m|Havit KB891CM
+m|Havit KB894CM 4-in-1
+m|Havit KB907CM 4-in-1
+m|Havit MS1008
+m|Havit MS1011SE
+m|Havit MS1014
+m|Havit MS1020S
+m|Havit MS1020WB
+m|Havit MS1026 7-Button
+m|Havit MS1028
+m|Havit MS1029
+m|Havit MS1030
+m|Havit MS1033
+m|Havit MS1034
+m|Havit MS1035
+m|Havit MS1036
+m|Havit MS1038
+m|Havit MS1038WB
+m|Havit MS1040
+m|Havit MS40
+m|Havit MS4254
+m|Havit MS44GT
+m|Havit MS46WB
+m|Havit MS50WB
+m|Havit MS51WB
+m|Havit MS53WB
+m|Havit MS54GT
+m|Havit MS550GT
+m|Havit MS57GT
+m|Havit MS59WB
+m|Havit MS61WB
+m|Havit MS626GT
+m|Havit MS65WB
+m|Havit MS68
+m|Havit MS68GT
+m|Havit MS70
+m|Havit MS72 Cool
+m|Havit MS752
+m|Havit MS76GT Plus
+m|Havit MS78GT
+m|Havit MS80
+m|Havit MS81
+m|Havit MS812
+m|Havit MS851
+m|Havit MS858GT
+m|Havit MS871
+m|Havit MS885
+m|Havit MS925GT 3-Button
+m|Havit MS951GT
+m|Havit MS959
+m|Havit MS959S
+m|Havit MS960
+m|Havit MS966
+m|Havit MS966WB
+m|Havit MS966WB Quad-Mode
+m|Havit MS970WB Pro
+m|Havit MS970WB Pro PAW3311
+m|Havit MS972 Pro
+m|Havit MS989GT
+m|Havit Starblaze-2
+m|Hoco DI43 Robot
+m|Hoco GM25
+m|Hoco GM28
+m|Hoco GM29 Mysterious
+m|Hoco GM37
+m|Hoco GM41
+m|Hoco GM42 Platino
+m|Hoco GM50
+m|HP G100
+m|HP G260
+m|HP M200
+m|HP M260
+m|HP M270
+m|HyperX Pulsefire Dart
+m|HyperX Pulsefire Haste
+m|HyperX Pulsefire Surge
+m|iMICE 1400BT
+m|iMICE AN-100
+m|iMICE AN-500
+m|iMICE E-1300BT
+m|iMICE E-1500
+m|iMICE G-1800
+m|iMICE G200
+m|iMICE G203
+m|iMICE G6
+m|iMICE G902
+m|iMICE GK-450 4
+m|iMICE GK-480 4
+m|iMICE GW-X7
+m|iMICE Km-760
+m|iMICE KM-900
+m|iMICE M1
+m|iMICE T400
+m|iMICE T60
+m|iMICE T93
+m|iMICE T98
+m|iMICE W-618
+m|iMICE X-1
+m|iMICE X4
+m|iMICE X7
+m|Inphic A1
+m|Inphic A9 Explorer
+m|Inphic A9 Explorer V2
+m|Inphic B1
+m|Inphic B8
+m|Inphic Calo
+m|Inphic DR01
+m|Inphic DR801
+m|Inphic F1
+m|Inphic F8
+m|Inphic F9
+m|Inphic HyperBee
+m|Inphic IN10P
+m|Inphic IN10R
+m|Inphic IN6 V3
+m|Inphic IN9
+m|Inphic IN9 PRO
+m|Inphic M1
+m|Inphic M1 II
+m|Inphic M1 Pro
+m|Inphic M2
+m|Inphic M8P
+m|Inphic M9
+m|Inphic PG1
+m|Inphic PG9
+m|Inphic W1
+m|Inphic W1s
+m|Inphic W2 II
+m|Inphic W9P
+m|Inphic X2
+m|Inphic X9 PRO
+m|Inphic YC-XS
+m|Jedel CP72
+m|Jedel GK105
+m|Jedel GK106
+m|Jedel M11
+m|Jedel W926
+m|Jedel W927
+m|Jedel WD131P
+m|Jedel WD141
+m|Jedel WESDAR V2
+m|Jedel WS732
+m|Lenovo 130
+m|Lenovo 300
+m|Lenovo 400
+m|Lenovo 530
+m|Lenovo Legion M200
+m|Lenovo N100
+m|Lingbao M5
+m|Lingbao M8
+m|Logitech B100
+m|Logitech B170
+m|Logitech B175
+m|Logitech Ergo Series Lift
+m|Logitech G Pro X Superlight
+m|Logitech G PRO X2 SUPERSTRIKE
+m|Logitech G102 Lightsync
+m|Logitech G304 Hero Lightspeed
+m|Logitech G304 Lightspeed
+m|Logitech G304 X Lightspeed
+m|Logitech G309 Lightspeed
+m|Logitech G402 Hyperion Fury
+m|Logitech G403 Hero
+m|Logitech G502 Hero
+m|Logitech G502 Lightspeed Lightsync
+m|Logitech G502 X
+m|Logitech G502 X Lightspeed
+m|Logitech G502 X PLUS LIGHTSPEED
+m|Logitech G502 X Plus Lightsync
+m|Logitech G903 Lightspeed HERO
+m|Logitech M170
+m|Logitech M171
+m|Logitech M171 Blue-Gray
+m|Logitech M171 Grey-Black
+m|Logitech M185
+m|Logitech M190
+m|Logitech M196
+m|Logitech M220
+m|Logitech M221
+m|Logitech M235
+m|Logitech M235 Colt Glossy
+m|Logitech M240
+m|Logitech M330
+m|Logitech M331
+m|Logitech M350S PEBBLE
+m|Logitech M720 Triathlon
+m|Logitech M90
+m|Logitech MK215
+m|Logitech MK220
+m|Logitech MK235
+m|Logitech MK240
+m|Logitech MK250
+m|Logitech MK270R
+m|Logitech MK275
+m|Logitech MK295
+m|Logitech MK345
+m|Logitech MK540
+m|Logitech MK540 Advanced
+m|Logitech MX ANYWHERE 3S
+m|Logitech MX Master 3 Advanced
+m|Logitech MX Master 3S
+m|Logitech MX Master 4
+m|Logitech MX Master 4 Special
+m|Logitech Pebble 2
+m|Logitech Pebble 2 M350S Tonal
+m|Logitech PRO 2 LIGHTSPEED
+m|Logitech PRO X SUPERLIGHT 2
+m|Logitech PRO X SUPERLIGHT 2C
+m|Logitech PRO X2 SUPERSTRIKE 8K
+m|Logitech Signature M650
+m|MageGee GK960
+m|Marvo M115
+m|MCHOSE A5 V3
+m|MCHOSE A7 V2
+m|MCHOSE A7 V2 Pro
+m|MCHOSE A7 V2 Pro Plus
+m|MCHOSE G3
+m|MCHOSE G3 V2
+m|MCHOSE G3 V2 Pro
+m|MCHOSE G7
+m|MCHOSE G7 Pro
+m|MCHOSE K7
+m|MCHOSE L7
+m|MCHOSE M7
+m|MCHOSE M7 Pro
+m|Meetion BTM002
+m|Meetion BTM002 Gradual
+m|Meetion BTM005
+m|Meetion BTM008
+m|Meetion BTM012
+m|Meetion BTM032R
+m|Meetion C4120
+m|Meetion C4130
+m|Meetion C510 2
+m|Meetion GM20 Chromatic
+m|Meetion M915
+m|Meetion M930
+m|Meetion MINI 4000
+m|Meetion MT-C011
+m|Meetion MT-C4120 Little
+m|Meetion MT-C4130
+m|Meetion MT-C500 4
+m|Meetion MT-C510
+m|Meetion MT-G3330 Hades High Speed
+m|Meetion MT-G3360
+m|Meetion MT-G3360 POSEIDON
+m|Meetion MT-GM015
+m|Meetion MT-GM22 Dazzling
+m|Meetion MT-GM230
+m|Meetion MT-GM80 Transformers
+m|Meetion MT-M360
+m|Meetion MT-M361
+m|Meetion MT-M362
+m|Meetion MT-M371
+m|Meetion MT-M390
+m|Meetion MT-M915
+m|Meetion MT-M930
+m|Meetion MT-M985
+m|Meetion MT-M990S
+m|Meetion MT-R545
+m|Meetion MT-R547
+m|Meetion MT-R570
+m|Meetion MT-R571
+m|Meetion MT-R600
+m|Meetion R545
+m|Meetion R547
+m|Meetion R600
+m|Micropack BT-751C
+m|Micropack GC-30 CUPID
+m|Micropack GM-01 Athene
+m|Micropack GM-05 Apollo
+m|Micropack GM-07 ARES
+m|Micropack KM-2005
+m|Micropack M-105
+m|Micropack M101
+m|Micropack M103
+m|Micropack ML-202W
+m|Micropack ML-203W
+m|Micropack MP-712W
+m|Micropack MP-716W
+m|Micropack MP-716W Speedy
+m|Micropack MP-729B
+m|Micropack MP-V03W Ergo Lift
+m|Micropack MS-201W
+m|Mofii 666
+m|Mofii GM905
+m|Mofii GM913
+m|Mofii GM921
+m|Mofii GO18
+m|Mofii I Bean
+m|Mofii M13S
+m|Mofii M16TM
+m|Mofii M5
+m|Mofii M5DM
+m|Mofii SM-356AG
+m|Mofii SM-612SAG
+m|Mofii SM-615AG
+m|Mofii SMK-617376AG
+m|Mofii SMK-701M13SAG
+m|Monka G10
+m|MSI Clutch GM08
+m|MSI CLUTCH GM11
+m|MSI CLUTCH GM11 6-Button
+m|MSI CLUTCH GM20 ELITE
+m|MSI FORGE GK100
+m|MSI Forge GK300
+m|MSI FORGE GM100
+m|MSI FORGE GM300
+m|MSI M99
+m|MSI VERSA 300 ELITE
+m|MSI VIGOR GK30
+m|NZXT Lift
+m|Onikuma CW902
+m|Onikuma CW905
+m|Onikuma CW917
+m|Onikuma CW925
+m|Onikuma CW929
+m|Onikuma CW930
+m|Onikuma CW935
+m|Onikuma DM01
+m|Onikuma DM02
+m|Onikuma DM03
+m|Onikuma DM05
+m|Onikuma DM06
+m|Onikuma DM07
+m|Onikuma DM08
+m|Onikuma DM09
+m|Onikuma DM09 Hollow
+m|Onikuma DM10
+m|Onikuma TZ3006 3
+m|Onikuma TZ5006 5
+m|Onikuma TZ5008 5
+m|Onten MS331
+m|Onten MS332
+m|Onten MS662
+m|Onten OTN-MS335
+m|PC Power Flare
+m|PC Power Fury
+m|PC Power GGEZ
+m|PC Power KMO2G
+m|PC Power KMO2W
+m|PC Power Lighting
+m|PC Power OBSIDIAN PGM-P7
+m|PC Power Obsidian PGM-P7 BK
+m|PC Power Obsidian PGM-P7 WH
+m|PC Power PCGMG17
+m|PC Power PCGMY01
+m|PC Power PCM 101G
+m|PC Power PCM-315
+m|PC Power PCM-316
+m|PC Power PCM-378
+m|PC Power PCM-378-4D
+m|PC Power PCM-378-6D
+m|PC Power PCM-936
+m|PC Power PCM-966
+m|PC Power PGC001D105
+m|PC Power PGC1000 4
+m|PC Power PGC303Y103
+m|PC Power PGC4IN1
+m|PC Power PGC800 4
+m|PC Power PGC801A105
+m|PC Power PGC801BG13
+m|PC Power PGC801DG17
+m|PC Power PGC801G12
+m|PC Power PGC801TA01
+m|PC Power PGC900 4
+m|PC Power PGM-P4
+m|PC Power PGM105
+m|Prolink GM-2001 Maca
+m|Prolink GMK-1003M
+m|Prolink PCCM-2003
+m|Prolink PCWM-7003
+m|Prolink PCWM-7005
+m|Prolink PMC1005
+m|Prolink PMC1007
+m|Prolink PMC2002
+m|Prolink PMO630U
+m|Prolink PMW5008
+m|Prolink PMW5009
+m|Prolink PMW5010
+m|Prolink PMW6005
+m|Prolink PMW6008
+m|Prolink PMW6009
+m|Rapoo 3100P
+m|Rapoo 3510 Plus
+m|Rapoo 8000GT
+m|Rapoo 8000M
+m|Rapoo 8000S
+m|Rapoo 8210M
+m|Rapoo 8810ME
+m|Rapoo 9010M
+m|Rapoo 9050S
+m|Rapoo 9350S
+m|Rapoo 9500M
+m|Rapoo 9560M
+m|Rapoo 9900M
+m|Rapoo B20
+m|Rapoo B30
+m|Rapoo M10
+m|Rapoo M10 Plus
+m|Rapoo M100
+m|Rapoo M100G
+m|Rapoo M160
+m|Rapoo M200
+m|Rapoo M30
+m|Rapoo M300
+m|Rapoo M306
+m|Rapoo M360
+m|Rapoo M590
+m|Rapoo M650
+m|Rapoo M700
+m|Rapoo MT560
+m|Rapoo MT760 Mini
+m|Rapoo MT760 Pro
+m|Rapoo MT760L
+m|Rapoo N100
+m|Rapoo N200
+m|Rapoo V12
+m|Rapoo V16 VPRO
+m|Rapoo V16RGB
+m|Rapoo V360
+m|Rapoo VPRO VT9PRO Mini
+m|Rapoo VT1 PRO
+m|Rapoo VT2 MAX Duel Mode
+m|Rapoo VT2 MAX GEN-2
+m|Rapoo VT3PRO Max
+m|Rapoo VT9 Pro
+m|Rapoo VT9 Pro Mini
+m|Rapoo X130 PRO
+m|Rapoo X1500
+m|Rapoo X1800 PRO
+m|Rapoo X1800S
+m|Rapoo X2100
+m|Rapoo X260S
+m|Razer Basilisk V3
+m|Razer Basilisk V3 X HyperSpeed
+m|Razer Cobra
+m|Razer Cobra Chroma
+m|Razer DeathAdder Essential
+m|Razer DeathAdder V2 X HyperSpeed
+m|Razer Level Up Bundle- Cynosa
+m|Razer Orochi V2
+m|Razer Viper 8KHz
+m|Razer Viper Mini
+m|Razer Viper V2 Pro
+m|Redragon BM-2559
+m|Redragon BM-2638
+m|Redragon BM-2995
+m|Redragon BM-4049
+m|Redragon BM-4062
+m|Redragon BM-4091 PRO
+m|Redragon BM-4092
+m|Redragon BM-4125
+m|Redragon BM-4186
+m|Redragon BM-4235
+m|Redragon BS-7092
+m|Redragon BS-7543
+m|Redragon BS-8343
+m|Redragon BS-8773
+m|Redragon BS8772 CB
+m|Redragon BS8772 GC
+m|Redragon BS8772 RP
+m|Redragon K1NG M724
+m|Redragon K1NG-LITE M916
+m|Redragon M601-RGB CENTROPHORUS 2
+m|Redragon M602-KS Griffin
+m|Redragon M606 NOTHOSAUR 6
+m|Redragon M607 Griffin
+m|Redragon M611 Cypher
+m|Redragon M612 Predator
+m|Redragon M616 Trident
+m|Redragon M686 VAMPIRE ELITE 8
+m|Redragon M694 Hana
+m|Redragon M711 COBRA 7
+m|Redragon M712 OCTOPUS 8
+m|Redragon M724 K1NG
+m|Redragon M729-WL
+m|Redragon M806 Bullseye
+m|Redragon M806 Pro Bullseye
+m|Redragon M808 Storm
+m|Redragon M809-K Memeanlion
+m|Redragon M811 Aatrox
+m|Redragon M811 Aatrox MMO
+m|Redragon M908 IMPACT 18
+m|Redragon M913 Impact Elite 20
+m|Redragon M914
+m|Redragon M915 Swan Pro
+m|Redragon M916 K1NG LITE
+m|Redragon M916 PRO 1K
+m|Redragon M925
+m|Redragon M987-K
+m|Redragon M991 9
+m|Redragon NEMEANLION 2 M602-1
+m|Redragon Ranger M910
+m|Redragon Ranger M910-KS
+m|Redragon S107-BA
+m|Redragon S107P-BA 4-in-1
+m|Redragon S117
+m|Redragon S137 4
+m|Redragon Storm Pro M808-KS
+m|Redragon Swain M915
+m|Redragon TRIDENT M616
+m|Royal Kludge M3 8K
+m|Royal Kludge MG5
+m|SteelSeries Aerox 3
+m|SteelSeries Aerox 5
+m|SteelSeries Prime
+m|SteelSeries Prime Plus
+m|SteelSeries Prime Precision
+m|SteelSeries Prime+ Precision
+m|SteelSeries Rival 3
+m|T-Wolf G520
+m|T-Wolf G540
+m|T-Wolf G550
+m|T-Wolf G560
+m|T-Wolf G580
+m|T-Wolf G590
+m|T-Wolf M7
+m|T-Wolf Q13
+m|T-Wolf Q13B
+m|T-Wolf Q2
+m|T-Wolf Q3
+m|T-Wolf Q4
+m|T-Wolf Q7
+m|T-Wolf Q8
+m|T-Wolf T75
+m|T-Wolf T87
+m|T-Wolf T90
+m|T-Wolf TF-230
+m|T-Wolf TF100
+m|T-Wolf TF200
+m|T-Wolf TF330
+m|T-Wolf TF350
+m|T-Wolf TF400 4
+m|T-Wolf TF500
+m|T-Wolf TF600
+m|T-Wolf TF610
+m|T-Wolf TF630
+m|T-Wolf TF770
+m|T-Wolf TF800 4
+m|T-Wolf TF950 5
+m|T-Wolf V1 7
+m|T-Wolf V12
+m|T-Wolf V13
+m|T-Wolf X12
+m|T-Wolf X2
+m|T-Wolf X3
+m|T-Wolf X4
+m|T-Wolf X5
+m|T-Wolf X6
+m|T-Wolf X7
+m|T-Wolf X8
+m|T-Wolf X9
+m|Thunderobot ML101
+m|Thunderobot ML201
+m|Thunderobot ML6 PRO
+m|Thunderobot ML602
+m|Thunderobot ML903 NearLink SE
+m|Ugreen M331
+m|Ugreen M511
+m|Ugreen M571
+m|Ugreen MU103
+m|Ugreen MU105
+m|Value-Top MU627B 4D
+m|Value-Top MU627G 4D
+m|Value-Top MW617B
+m|Value-Top MW617G
+m|Value-Top MW695G
+m|Value-Top MW841 6D
+m|Value-Top VT-185W
+m|Value-Top VT-250W
+m|Value-Top VT-M115U
+m|Value-Top VT-M93W
+m|WiWU Wimice WM112
+m|WiWU Wimice WM113
+m|WiWU WM101 Pro
+m|WiWU WM101 Wimice
+m|WiWU WM105
+m|WiWU WM105 Crystal
+m|WiWU WM107 Wimice
+m|WiWU WM108
+m|Xiaomi Mi WXSMSBMW02
+m|Xiaomi MIIIW 700G
+m|Xiaomi WSB01TM
+m|Xiaomi WXSB01MW Youth
+m|Xiaomi XMSB02MW
+m|XO M10
+m|XO M13
+m|XO M7
+m|Xtreme M288
+m|Xtreme M30/M30U
+m|Xtreme M302
+m|Xtreme M89GU
+m|Xtreme WM20
+m|Xtreme WM288
+m|Xtreme XJOGOS MU40R
+m|Xtreme XJOGOS XG07
+m|Xtreme XJOGOS XG08
+m|Xtrike Me CMX-415 4
+m|Xtrike Me GM-110
+m|Xtrike Me GM-124
+m|Xtrike Me GM-203
+m|Xtrike Me GM-206
+m|Xtrike Me GM-215
+m|Xtrike Me GM-217
+m|Xtrike Me GM-222
+m|Xtrike Me GM-226
+m|Xtrike Me GM-227
+m|Xtrike Me GM-310
+m|Xtrike Me GM-314
+m|Xtrike Me GM-316
+m|Xtrike Me GM-316W
+m|Xtrike Me GM-322
+m|Xtrike Me GM-323
+m|Xtrike Me GM-325
+m|Xtrike Me GM-326
+m|Xtrike Me GM-327
+m|Xtrike Me GM-414
+m|Xtrike Me GM-415
+m|Xtrike Me GM-512
+m|Xtrike Me GM-515
+m|Xtrike Me GM-520
+m|Xtrike Me GMP-290 6D
+m|Xtrike Me GW-109
+m|Xtrike Me GW-113
+m|Xtrike Me GW-114
+m|Xtrike Me GW-115
+m|Xtrike Me GW-116
+m|Xtrike Me GW-223 BK
+m|Xtrike Me GW-224
+m|Xtrike Me GW-322
+m|Xtrike Me GW-323
+m|Xtrike Me GW-325
+m|Xtrike Me GW-416
+m|Xtrike Me GW-600
+m|Xtrike Me GW-610
+m|Xtrike Me GW-611
+m|Xtrike Me GW-613
+m|Xtrike Me MK-207
+m|Xtrike Me MK-307

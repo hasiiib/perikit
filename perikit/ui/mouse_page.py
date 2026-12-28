@@ -87,7 +87,7 @@ class MousePage(QWidget):
         self._gauge = None
         self.tabs = Choice([("Settings", 0), (TEST, 1)], name="tab")
         self.tabs.changed.connect(self.open_tab)
-        header = row(button("‹ Devices", self.back.emit), self.name, self.tabs, None, label("Battery", "muted"), self.battery,
+        header = row(button("‹ Devices", self.back.emit), self.name, self.tabs, None, self.battery,
                      spacing=10)
 
         self.count = Choice([(str(i), i) for i in range(1, m.LEVELS + 1)])
@@ -115,6 +115,10 @@ class MousePage(QWidget):
         self.rate_hint = label("", "muted", True)
         self.light = QComboBox()
         self.light.activated.connect(lambda i: self._save(replace(self._settings, light=i)))
+        self.light_row = QWidget()
+        inner = row(label("Light"), self.light, None)
+        inner.setContentsMargins(0, 0, 0, 0)
+        self.light_row.setLayout(inner)
         self.wheel = Choice([("Normal", 0), ("Reversed", 1)])
         self.wheel.changed.connect(lambda v: self._save(replace(self._settings, reverse_wheel=v)))
         self.wake = Choice([("Click", 0), ("Move or click", 1)])
@@ -126,7 +130,7 @@ class MousePage(QWidget):
         self.info = label("", "muted", True)
         general = panel(
             label("Polling rate", "heading"), row(self.rate, None), self.rate_hint,
-            row(label("Light"), self.light, None), row(label("Wheel"), self.wheel, None),
+            self.light_row, row(label("Wheel"), self.wheel, None),
             label("Power", "heading"), self.sleep, row(label("Wake by"), self.wake, None), None,
             self.info, row(button("Factory settings…", self._factory), None))
         self.computer = ComputerPanel(self._message, (system.REVERSED,))
@@ -206,6 +210,7 @@ class MousePage(QWidget):
         self.count_row.setVisible(not state.model.fixed_levels)
         self.light.clear()
         self.light.addItems(state.model.lights)
+        self.light_row.setVisible(len(state.model.lights) > 1)
 
     def refresh(self) -> None:
         state = self.session.state
@@ -221,7 +226,8 @@ class MousePage(QWidget):
             self._gauge = gauge
             while self.battery.count():
                 self.battery.takeAt(0).widget().deleteLater()
-            self.battery.addWidget(battery_bar(*gauge) if state.battery is not None else label("Unknown", "muted"))
+            if state.battery is not None:
+                self.battery.addWidget(battery_bar(*gauge))
         self.count.set_value(s.count)
         for level in self.levels:
             level.setVisible(level.index < s.count)
@@ -230,7 +236,7 @@ class MousePage(QWidget):
             if choose:
                 choose.set_entry(entry)
         self.rate.set_value(s.rate)
-        self.rate.setEnabled(not state.cable)
+        self.rate.setVisible(not state.cable)
         self.rate_hint.setText("On the cable the mouse always runs at 1000 Hz. Connect it with the "
                                "2.4 GHz receiver to change this." if state.cable
                                else "Lower rates make the battery last longer.")

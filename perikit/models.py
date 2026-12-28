@@ -10,6 +10,9 @@ from functools import lru_cache
 from pathlib import Path
 
 AK680 = 2255  # the board this app was built and tested with
+# Number of a board that is not listed -> the listed one the user says it is.
+CHOSEN: dict[int, int] = {}
+UNKNOWN: dict[str, int] = {}   # path of a keyboard whose number is not listed -> that number
 
 
 @dataclass(frozen=True)
@@ -26,6 +29,7 @@ class Model:
     debounce: bool = False
     sleep: bool = False          # wireless models switch off after a while
     bulk_keys: bool = False      # takes whole key tables only
+    fast: bool = True            # reports up to 8000 times per second, not 1000
 
     @property
     def tested(self) -> bool:
@@ -50,11 +54,15 @@ def count() -> int:
     return len(_table()["boards"])
 
 
+def names() -> dict[int, str]:
+    return {int(board): row[0] for board, row in _table()["boards"].items()}
+
+
 def lookup(board: int) -> Model | None:
-    row = _table()["boards"].get(str(board))
+    row = _table()["boards"].get(str(board)) or _table()["boards"].get(str(CHOSEN.get(board)))
     if row is None:
         return None
     name, profiles, magnetic, swapped, classic, light, extras = row
     brightness, effects = _table()["lights"].get(light, (4, ()))
     return Model(board, name, profiles, bool(magnetic), bool(swapped), bool(classic), tuple(effects), brightness,
-                 bool(extras & 1), bool(extras & 2), bool(extras & 12), bool(extras & 16))
+                 bool(extras & 1), bool(extras & 2), bool(extras & 12), bool(extras & 16), bool(extras & 32))

@@ -46,6 +46,8 @@ QPushButton#tab:checked {{ color: {TEXT}; border-bottom-color: {ACCENT}; font-we
 QPushButton#round {{ border-radius: 14px; min-width: 28px; max-width: 28px; min-height: 28px; max-height: 28px; padding: 0; font-size: 17px; }}
 QPushButton#go {{ background: transparent; border: 0; color: {ACCENT}; font-size: 22px; padding: 0 6px 3px 6px; }}
 QPushButton#go:hover, QPushButton#go:focus {{ color: {TEXT}; }}
+QPushButton#more {{ background: transparent; border: 0; color: {MUTED}; font-size: 17px; padding: 2px 6px; }}
+QPushButton#more:hover, QPushButton#more:focus {{ color: {TEXT}; }}
 QFrame#panel[click="true"]:hover {{ border-color: {FAINT}; background: #20242c; }}
 QPushButton#action {{ padding: 5px 9px; }}
 QPushButton#swatch {{ min-width: 24px; max-width: 24px; min-height: 24px; max-height: 24px; padding: 0; border-radius: 13px; }}

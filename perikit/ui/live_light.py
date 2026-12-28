@@ -253,7 +253,9 @@ class LiveLights(Worker):
             if not mode or self.session._board is not board:
                 return
             look = self.look(key)
-            if look.effect and (p.MUSIC_BARS if look.effect == live.BARS else p.FROM_SCREEN) == light.mode:
+            if not look.effect:                # switched off while the keyboard was still being told to wait
+                self._send(board, self.session.state.lighting, 0)
+            elif (p.MUSIC_BARS if look.effect == live.BARS else p.FROM_SCREEN) == light.mode:
                 self._board, self._mode = BoardLight(board), mode
                 self.player.play(key, self._board, look)
                 self.changed.emit()

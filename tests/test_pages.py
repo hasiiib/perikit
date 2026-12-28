@@ -17,6 +17,8 @@ from PySide6.QtWidgets import QApplication
 
 import test_brands
 from fake_devices import FakeAK820, FakeAK820Pro, FakeHidpp, FakeRazer, FakeVia, node
+from stray import Strays
+
 from perikit import actions, ak820, logitech, razer, system, updates, via
 from perikit.devices import Device
 from perikit.storage import Preferences
@@ -29,8 +31,14 @@ from perikit.ui.tester import Tester
 app = QApplication.instance() or QApplication([])
 
 
+def setUpModule():
+    global strays
+    strays = Strays()
+
+
 def tearDownModule():
     """The windows go before the application, as in the app itself."""
+    strays.check()
     for widget in QApplication.topLevelWidgets():
         if shiboken6.isValid(widget) and widget.parent() is None and shiboken6.createdByPython(widget):
             shiboken6.delete(widget)       # not Qt's own popups: their owner deletes them once more

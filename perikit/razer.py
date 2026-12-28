@@ -7,11 +7,14 @@ from __future__ import annotations
 
 import time
 
+from . import known
 from .driver import LIGHTING, Control, Driver
 from .transport import DeviceError, Node, nodes, open_device
 
 VENDOR, SIZE = 0x1532, 90
 BUSY, DONE = 1, 2
+RATES = (("125 Hz", 8), ("500 Hz", 2), ("1000 Hz", 1))
+FAST_RATES = (("125 Hz", 0x40), ("500 Hz", 0x10), ("1000 Hz", 8), ("2000 Hz", 4), ("4000 Hz", 2), ("8000 Hz", 1))
 ZONES = ((5, "Light"), (4, "Logo"), (1, "Wheel"), (0, "Light"))
 EFFECTS = (("Off", 0), ("Static", 1), ("Breathing", 2), ("Spectrum", 3), ("Wave", 4))
 
@@ -37,6 +40,7 @@ class Razer(Driver):
         self.device = device or open_device(node.path)
         self.name = node.name or "Razer device"
         self.kind = "mouse" if node.has(1, 2) else "keyboard"
+        self._fast = False             # takes rates above 1000, with a command of its own
         self._number = 0x1F            # the "transaction id", which differs per generation
 
     def close(self) -> None:
@@ -87,15 +91,19 @@ class Razer(Driver):
             if idle and idle[0] << 8 | idle[1]:
                 self.values["idle"] = max(1, min(15, (idle[0] << 8 | idle[1]) // 60))
                 self.controls.append(Control("idle", "Sleep after", "range", "Power", low=1, high=15, unit=" min"))
+        top, self._fast = known.razer(self.node.product) if self.kind == "mouse" else (0, False)
         dpi = self._try(0x04, 0x85, 7, 1) if self.kind == "mouse" else None
         if dpi and dpi[1] << 8 | dpi[2]:
             self.values["dpi"] = dpi[1] << 8 | dpi[2]
-            self.controls.append(Control("dpi", "Resolution", "range", "DPI", low=100, high=20000, step=50, unit=" DPI"))
-        rate = self._try(0x00, 0x85, 1)
-        if rate and rate[0] in (1, 2, 8):
+            top = max(top, self.values["dpi"])
+            self.controls.append(Control("dpi", "Resolution", "range", "DPI", low=100, high=top, step=50, unit=" DPI"))
+        rate = self._try(0x00, 0xC0, 1) if self._fast else self._try(0x00, 0x85, 1)
+        rate = rate and rate[1:] if self._fast else rate
+        rates = FAST_RATES if self._fast else RATES
+        if rate and rate[0] in dict(map(reversed, rates)):
             self.values["rate"] = rate[0]
             self.controls.append(Control("rate", "Polling rate", "choice", "DPI" if self.kind == "mouse" else "Keyboard",
-                                         options=(("125 Hz", 8), ("500 Hz", 2), ("1000 Hz", 1)),
+                                         options=rates,
                                          hint="Lower rates make the battery last longer"))
         for zone, text in ZONES:
             if zone == 0 and self._zones:
@@ -111,9 +119,9 @@ class Razer(Driver):
             self.controls.append(Control(f"level{zone}", "Brightness", "range", text, LIGHTING, 0, 100, unit="%"))
             effect = self._try(0x0F, 0x82, 12, 1, zone) if modern else None
             if effect:
-                known = effect[2] if effect[2] <= 4 else 0
-                self.values[f"effect{zone}"] = known
-                self.values[f"colour{zone}"] = tuple(effect[6:9]) if known == 1 and any(effect[6:9]) else (0, 255, 0)
+                now = effect[2] if effect[2] <= 4 else 0
+                self.values[f"effect{zone}"] = now
+                self.values[f"colour{zone}"] = tuple(effect[6:9]) if now == 1 and any(effect[6:9]) else (0, 255, 0)
                 self.controls += [Control(f"effect{zone}", "Effect", "choice", text, LIGHTING, options=EFFECTS),
                                   Control(f"colour{zone}", "Colour", "colour", text, LIGHTING)]
         if not self.controls:
@@ -138,8 +146,13 @@ class Razer(Driver):
             now = self._ask(0x04, 0x85, 7, 1)
             kept = now[1] << 8 | now[2]
         elif key == "rate":
-            self._ask(0x00, 0x05, 1, value)
-            kept = self._ask(0x00, 0x85, 1)[0]
+            if self._fast:
+                for store in (0, 1):
+                    self._ask(0x00, 0x40, 2, store, value)
+                kept = self._ask(0x00, 0xC0, 1)[1]
+            else:
+                self._ask(0x00, 0x05, 1, value)
+                kept = self._ask(0x00, 0x85, 1)[0]
         elif key == "idle":
             seconds = value * 60
             self._ask(0x07, 0x03, 2, seconds >> 8, seconds & 0xFF)

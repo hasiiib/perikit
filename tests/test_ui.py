@@ -9,7 +9,9 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from fake_board import FakeBoard, FakeMouse
 import shiboken6
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QPushButton
+
+from stray import Strays
 
 from perikit import actions, changes, macros, mouse as m, packets as p
 from perikit.devices import Device
@@ -25,8 +27,14 @@ A, D, CAPS = 9, 21, 3
 app = QApplication.instance() or QApplication([])
 
 
+def setUpModule():
+    global strays
+    strays = Strays()
+
+
 def tearDownModule():
     """The windows go before the application, as in the app itself."""
+    strays.check()
     for widget in QApplication.topLevelWidgets():
         if shiboken6.isValid(widget) and widget.parent() is None and shiboken6.createdByPython(widget):
             shiboken6.delete(widget)       # not Qt's own popups: their owner deletes them once more
@@ -290,6 +298,19 @@ class Window(unittest.TestCase):
         self.window.home._open("1-1")
         self.assertEqual(self.window.screens.currentIndex(), KEYBOARD)
 
+    def test_only_what_the_model_has(self):
+        state, settings = self.session.state, self.window.pages["Settings"]
+        rates = [b for b in settings.rate.findChildren(QPushButton) if not b.isHidden()]
+        self.assertEqual(rates[0].text(), "8K" if state.model.fast else "1K")
+        for profiles, fast, count in ((1, False, 4), (4, True, 7)):
+            state.model, state.rate = m.replace(state.model, profiles=profiles, fast=fast), 1000
+            self.window._loaded()
+            self.window.refresh()
+            settings.refresh()
+            self.assertEqual(sum(not b.isHidden() for b in settings.rate.findChildren(QPushButton)), count)
+            for part in (self.window.profile, self.window.profile_text, settings.copy_row):
+                self.assertEqual(part.isHidden(), profiles == 1)
+
     def test_mouse_settings(self):
         self.window.show_view(MOUSE)
         page = self.window.mouse_page
@@ -304,7 +325,7 @@ class Window(unittest.TestCase):
         kept = m.parse_settings(bytes(9) + self.rat.block + bytes(9))
         self.assertEqual(kept, m.Settings(light=6, active=3, dpi=(1000, 800, 1200, 1600, 2400, 3200),
                                           reverse_wheel=1, sensor=1, debounce=6, sleep=12, wake_light=0))
-        self.assertFalse(page.rate.isEnabled())
+        self.assertTrue(page.rate.isHidden())             # the cable has one rate only
         page.actions[4].changed.emit(m.key(6, 1))
         self.wait()
         self.assertEqual(self.rat.keys[16:20], bytes([16, 1, 6, 0]))

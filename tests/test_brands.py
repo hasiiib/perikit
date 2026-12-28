@@ -282,7 +282,8 @@ class LinuxSystem(Case):
         self.file = self.folder / "etc/udev/hwdb.d/90-perikit.hwdb"
         self.file.parent.mkdir(parents=True)
         for target, value in (("perikit.system.HWDB", self.file), ("perikit.shell.as_root", lambda _s, text="": self.file.write_text(text)),
-                              ("perikit.shell.output", self.gsettings), ("perikit.lamps.LEDS", self.folder / "leds")):
+                              ("perikit.shell.output", self.gsettings), ("perikit.lamps.LEDS", self.folder / "leds"),
+                              ("perikit.shapes.iso_here", lambda: False), ("perikit.shapes.laptop_size", lambda: "laptop")):
             patch = mock.patch(target, value)
             patch.start()
             self.addCleanup(patch.stop)

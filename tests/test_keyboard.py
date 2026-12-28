@@ -197,9 +197,10 @@ class OtherModels(unittest.TestCase):
 
     def test_drawing_from_the_key_table_matches_the_measured_one(self):
         real = {k.slot: k for k in layout.places(2255, KEY_ENTRIES)}
-        drawn = {k.slot: k for k in layout.places(2268, KEY_ENTRIES)}
-        self.assertEqual(set(real), set(drawn))
-        self.assertLess(max(abs(real[s].x - drawn[s].x) for s in real), 24)
+        for drawn, near in ((layout._derived(KEY_ENTRIES), 24), (layout.places(999999, KEY_ENTRIES), 3)):
+            drawn = {k.slot: k for k in drawn}
+            self.assertEqual(set(real), set(drawn))
+            self.assertLess(max(abs(real[s].x - drawn[s].x) for s in real), near)
 
 
 if __name__ == "__main__":
