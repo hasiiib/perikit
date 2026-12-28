@@ -1,2 +1,2 @@
-PySide6-Essentials>=6.6
+PySide6-Essentials>=6.12.1
 hidapi>=0.14; sys_platform != "linux"
