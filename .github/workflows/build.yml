@@ -75,7 +75,7 @@ jobs:
           $app = Start-Process build/out/perikit/perikit.exe -ArgumentList "--version" -PassThru
           if (-not $app.WaitForExit(60000)) { $app.Kill(); throw "The app did not end." }
           if ($app.ExitCode -ne 0) { throw "The app ended with $($app.ExitCode)." }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.file }}
           path: dist/${{ matrix.file }}
