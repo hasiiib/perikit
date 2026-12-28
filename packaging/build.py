@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,16 +86,17 @@ def linux(out: Path) -> Path:
         tar.add(out, "perikit", filter=lambda item: (setattr(item, "uid", 0), setattr(item, "gid", 0),
                                                      setattr(item, "uname", "root"), setattr(item, "gname", "root"), item)[-1])
     target = DIST / "Perikit-Linux.run"
-    head = (ROOT / "packaging/install.sh").read_text().replace("@VERSION@", __version__)
+    head = (ROOT / "packaging/install.sh").read_text(encoding="utf-8").replace("@VERSION@", __version__)
     target.write_bytes(head.replace("@LINES@", str(head.count("\n") + 1)).encode() + payload.read_bytes())
     target.chmod(0o755)
     return target
 
 
 def windows(out: Path) -> Path:
-    places = [shutil.which("iscc"), *(Path(os.environ.get(name, "C:/")) / "Inno Setup 6/ISCC.exe"
-                                      for name in ("ProgramFiles(x86)", "ProgramFiles"))]
-    compiler = next(p for p in places if p and Path(p).exists())
+    places = [Path(os.environ[name]) for name in ("ProgramFiles(x86)", "ProgramFiles") if name in os.environ]
+    compiler = shutil.which("iscc") or next((p for place in places for p in sorted(place.glob("Inno Setup */ISCC.exe"))), None)
+    if not compiler:
+        sys.exit("Inno Setup is not installed.")
     run(compiler, f"/DVersion={__version__}", f"/DSource={out}", f"/DRoot={ROOT}", f"/O{DIST}", ROOT / "packaging/windows.iss")
     return DIST / "Perikit-Windows.exe"
 
@@ -105,7 +107,14 @@ def mac(out: Path) -> Path:
     folder.mkdir()
     run("ditto", out, folder / out.name)
     (folder / "Applications").symlink_to("/Applications")
-    run("hdiutil", "create", "-volname", "Perikit", "-srcfolder", folder, "-ov", "-format", "UDZO", target)
+    for left in (4, 3, 2, 1, 0):       # now and then the system still holds the new image: "Resource busy"
+        try:
+            run("hdiutil", "create", "-volname", "Perikit", "-srcfolder", folder, "-ov", "-format", "UDZO", target)
+            break
+        except subprocess.CalledProcessError:
+            if not left:
+                raise
+            time.sleep(5)
     return target
 
 
