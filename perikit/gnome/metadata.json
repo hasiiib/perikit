@@ -1,0 +1,7 @@
+{
+  "uuid": "perikit@hasiiib.github.io",
+  "name": "Perikit names",
+  "description": "Shows the device name and battery when the mouse is over a Perikit icon in the top bar.",
+  "url": "https://github.com/hasiiib/perikit",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51", "52"]
+}

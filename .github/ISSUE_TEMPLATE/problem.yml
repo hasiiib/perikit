@@ -1,0 +1,16 @@
+name: Something does not work
+description: A setting, a device or the app itself
+labels: [bug]
+body:
+  - type: input
+    id: device
+    attributes: {label: Device, placeholder: "AJAZZ AK680 MAX HE, with the cable"}
+    validations: {required: true}
+  - type: dropdown
+    id: system
+    attributes: {label: System, options: [Linux, Windows, macOS]}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: "What happens, and what did you expect?"}
+    validations: {required: true}

@@ -1,0 +1,17 @@
+name: Ask for a model
+description: Your keyboard, mouse or laptop is missing, or can do more than Perikit shows
+labels: [model]
+body:
+  - type: input
+    id: model
+    attributes: {label: Brand and model}
+    validations: {required: true}
+  - type: input
+    id: ids
+    attributes: {label: USB numbers, description: "“Ask for a model” in the app shows them", placeholder: "3151:502d"}
+  - type: textarea
+    id: wish
+    attributes: {label: "What would you like to change on it?"}
+  - type: input
+    id: link
+    attributes: {label: Link to the app or manual of the maker}

@@ -1,0 +1,14 @@
+# Lets the logged-in desktop user set up these devices with Perikit, without root.
+# Keyboards of the ROYUAN platform (AJAZZ, Akko, Epomaker, MonsGeek...): settings and live key travel.
+SUBSYSTEM=="hidraw", ENV{ID_BUS}=="usb", ENV{ID_USB_VENDOR_ID}=="3151|145f|14a5|2ea8|3121|3299|331a|374a|379a|38a9|38ee|391d|3984|39a8|39ab|046a|54ab|0db0|0461", ENV{ID_USB_INTERFACE_NUM}=="01|02", TAG+="uaccess"
+# AJAZZ mice, on the cable (a8a4, a8a7) and through the receiver (a8a5, a8a9).
+SUBSYSTEM=="hidraw", ENV{ID_BUS}=="usb", ENV{ID_USB_VENDOR_ID}=="a8a4|a8a5|a8a7|a8a9", ENV{ID_USB_INTERFACE_NUM}=="02", TAG+="uaccess"
+# AJAZZ AK820 Pro and AK820.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="8009|800a|fdfd", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="320f", ATTRS{idProduct}=="505b", TAG+="uaccess"
+# Logitech and Razer.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d|1532", TAG+="uaccess"
+# The colours and brightness of a laptop's keyboard light. These are not devices a program opens, but files of the kernel.
+SUBSYSTEM=="leds", KERNEL=="*kbd_backlight*", RUN+="/bin/sh -c 'cd /sys/class/leds/%k && for f in brightness multi_intensity kbd_rgb_mode kbd_rgb_state; do [ ! -e $$f ] || chmod a+w $$f; done'"
+# The light of ASUS ROG laptops.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b05", ATTRS{idProduct}=="1a30|1854|1869|1866|19b6|1822|1837|184a|183d|8502|1807|17e0|1abe|1b4c|1b6e|1b2c|8854|1ce7|1ce6|1bf2|1bf3|1cd7|1cd8|4b42", TAG+="uaccess"

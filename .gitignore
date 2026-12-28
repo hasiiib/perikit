@@ -1,0 +1,15 @@
+# Python generated artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+
+# Test/build output
+.pytest_cache/
+.coverage
+coverage.xml
+build/
+dist/
